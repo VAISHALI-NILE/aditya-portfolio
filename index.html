@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aditya Jadhav — Java Backend Engineer</title>
+<meta name="description" content="Aditya Jadhav — Java Backend Engineer building microservices, workflow orchestration, and secure APIs with Spring Boot, Kafka, PostgreSQL and AWS." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#07080a; --bg2:#0c0e12; --panel:#0f1217; --line:#1c212a; --line2:#272e3a;
+  --text:#e8ebef; --muted:#8a93a0; --dim:#555e6b;
+  --lime:#c4ff4d; --cyan:#4fd8ff; --orange:#ff8a3d; --pink:#ff5c8a; --violet:#9b7bff;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --sans:'Space Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lime);color:#000}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono)}
+/* grid + noise background */
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.35;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 80%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(600px circle at var(--mx,70%) var(--my,20%),rgba(196,255,77,.07),transparent 60%)}
+
+/* ---------- BOOT ---------- */
+#boot{position:fixed;inset:0;z-index:100;background:#000;color:#cfd6df;font-family:var(--mono);font-size:13px;padding:28px 32px;overflow:hidden;cursor:pointer;transition:opacity .6s,transform .6s}
+#boot.done{opacity:0;transform:scale(1.02);pointer-events:none}
+#boot pre.banner{color:var(--lime);font-size:clamp(7px,1.35vw,14px);line-height:1;margin-bottom:6px;text-shadow:0 0 12px rgba(196,255,77,.35)}
+#boot .ver{color:var(--muted);margin-bottom:16px}
+#boot .l{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+#boot .ts{color:var(--dim)} #boot .info{color:var(--lime)} #boot .warn{color:var(--orange)} #boot .cls{color:var(--cyan)}
+#boot .skip{position:absolute;right:24px;bottom:20px;color:var(--dim);font-size:12px}
+
+/* ---------- STATUS BAR / NAV ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 28px;font-family:var(--mono);font-size:12px;background:rgba(7,8,10,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.health{display:flex;align-items:center;gap:14px;color:var(--muted);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(196,255,77,.6);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(196,255,77,.55)}70%{box-shadow:0 0 0 9px rgba(196,255,77,0)}100%{box-shadow:0 0 0 0 rgba(196,255,77,0)}}
+.health b{color:var(--text);font-weight:500}
+nav{display:flex;gap:4px}
+nav a{padding:6px 10px;border-radius:6px;color:var(--muted);transition:.2s}
+nav a:hover,nav a.active{color:#000;background:var(--lime)}
+nav a .m{opacity:.55;margin-right:4px}
+@media (max-width:900px){.health .hide-sm{display:none} nav a .m{display:none}}
+@media (max-width:640px){nav{display:none} header{padding:12px 18px}}
+
+main{position:relative}
+section{padding:120px 28px 40px;max-width:1240px;margin:0 auto}
+
+/* ---------- HERO ---------- */
+#hero{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:110px}
+@media (max-width:1000px){#hero{grid-template-columns:1fr}}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--lime);display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line2);padding:6px 12px;border-radius:999px;background:var(--bg2)}
+.eyebrow i{font-style:normal;color:var(--muted)}
+h1.name{font-size:clamp(56px,9vw,132px);line-height:.88;letter-spacing:-.045em;font-weight:700;margin:26px 0 22px}
+h1.name .out{color:transparent;-webkit-text-stroke:1.5px var(--text);display:block}
+h1.name .glitch{position:relative;display:inline-block}
+h1.name .cursor{display:inline-block;width:.08em;height:.78em;background:var(--lime);margin-left:.06em;vertical-align:-.04em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.role{font-family:var(--mono);font-size:15px;color:var(--muted);margin-bottom:18px}
+.role .typed{color:var(--text)} .role .kw{color:var(--violet)} .role .fn{color:var(--cyan)}
+.tagline{font-size:clamp(19px,2vw,24px);max-width:560px;color:#c9cfd8;font-weight:400}
+.tagline em{font-style:normal;color:var(--lime)}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:13px;padding:13px 18px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);display:inline-flex;gap:10px;align-items:center;transition:.2s}
+.btn:hover{border-color:var(--lime);transform:translateY(-2px)}
+.btn.primary{background:var(--lime);color:#000;border-color:var(--lime);font-weight:700}
+.btn.primary:hover{box-shadow:0 10px 40px -10px rgba(196,255,77,.6)}
+.btn .verb{font-weight:700}
+
+.topo{position:relative;border:1px solid var(--line2);border-radius:16px;background:linear-gradient(180deg,#0c0f14,#08090c);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.topo-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.topo-head .lights span{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--line2);margin-right:6px}
+.topo-head .lights span:nth-child(1){background:#ff5f57}.topo-head .lights span:nth-child(2){background:#febc2e}.topo-head .lights span:nth-child(3){background:#28c840}
+#topoCanvas{display:block;width:100%;height:400px;cursor:crosshair}
+.topo-hint{position:absolute;top:56px;right:16px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.tip{position:absolute;pointer-events:none;background:#000;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font-family:var(--mono);font-size:11px;max-width:220px;opacity:0;transition:opacity .15s;z-index:3}
+.tip b{color:var(--lime);display:block;margin-bottom:2px}
+.reqlog{height:132px;overflow:hidden;border-top:1px solid var(--line);padding:10px 16px;font-family:var(--mono);font-size:12px;display:flex;flex-direction:column;justify-content:flex-end;
+  mask-image:linear-gradient(transparent,#000 45%)}
+.reqlog div{white-space:nowrap;animation:slidein .3s ease}
+@keyframes slidein{from{opacity:0;transform:translateY(6px)}}
+.s2{color:var(--lime)}.s4{color:var(--orange)}.mth{color:var(--cyan)}.lat{color:var(--dim)}
+
+.metrics{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg2)}
+.metric{padding:20px 22px;border-right:1px solid var(--line)}
+.metric:last-child{border:0}
+.metric .k{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.metric .v{font-size:34px;font-weight:700;letter-spacing:-.03em;margin-top:4px}
+.metric .v small{font-size:14px;color:var(--lime);font-family:var(--mono);margin-left:4px}
+@media (max-width:700px){#topoCanvas{height:300px}.topo-head>span:nth-child(2){display:none}.metric .v{font-size:26px}.metric{padding:16px}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* ---------- SECTION HEAD (HTTP style) ---------- */
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:44px;border-bottom:1px dashed var(--line2);padding-bottom:22px}
+.req{font-family:var(--mono);font-size:14px;color:var(--muted);margin-bottom:10px}
+.req .m{color:#000;background:var(--cyan);padding:2px 7px;border-radius:4px;font-weight:700;margin-right:8px}
+.req .m.post{background:var(--orange)}
+.sh h2{font-size:clamp(38px,5.4vw,72px);letter-spacing:-.04em;line-height:1;font-weight:700}
+.sh h2 span{color:var(--dim)}
+.resp{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right}
+.resp b{color:var(--lime);font-weight:500}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- ABOUT ---------- */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+.code{background:var(--panel);border:1px solid var(--line);border-radius:14px;font-family:var(--mono);font-size:13.5px;line-height:1.75;overflow:auto}
+.code .bar{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+.code pre{padding:18px 20px;white-space:pre-wrap}
+.k1{color:var(--cyan)}.st{color:var(--lime)}.nu{color:var(--orange)}.pu{color:var(--dim)}.cm{color:var(--dim);font-style:italic}.bo{color:var(--violet)}
+.about-text p{font-size:19px;color:#c9cfd8;margin-bottom:18px}
+.about-text p strong{color:var(--text);font-weight:500}
+.about-text .hl{background:linear-gradient(transparent 62%,rgba(196,255,77,.25) 0)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;color:var(--muted)}
+.pill b{color:var(--lime);font-weight:500}
+
+/* ---------- EXPERIENCE (Kafka topic) ---------- */
+.topic{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.topic-head{padding:22px 26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(196,255,77,.06),transparent)}
+.topic-head h3{font-size:28px;letter-spacing:-.02em}
+.topic-head .meta{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right}
+.topic-head .meta .live{color:var(--lime)}
+.events{padding:10px 0}
+.ev{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:16px 26px;border-left:2px solid transparent;transition:.25s;position:relative}
+.ev:hover{background:rgba(255,255,255,.02);border-left-color:var(--lime)}
+.ev .off{font-family:var(--mono);font-size:12px;color:var(--dim);padding-top:3px}
+.ev .off b{display:block;color:var(--orange);font-weight:500}
+.ev .key{font-family:var(--mono);font-size:12px;color:var(--cyan);margin-bottom:4px}
+.ev p{color:#c9cfd8;font-size:16px}
+@media (max-width:640px){.ev{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- PROJECTS ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.svc{grid-column:span 3;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;transform-style:preserve-3d}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,50%),rgba(196,255,77,.09),transparent 50%);opacity:0;transition:opacity .3s}
+.svc:hover{border-color:var(--line2)} .svc:hover::before{opacity:1}
+.svc.feat{grid-column:span 6;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media (max-width:900px){.svc,.svc.feat{grid-column:span 6}.svc.feat{grid-template-columns:1fr}}
+.svc-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;margin-bottom:18px}
+.status{display:inline-flex;gap:7px;align-items:center;padding:4px 9px;border-radius:999px;border:1px solid rgba(196,255,77,.35);color:var(--lime)}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.status.paused{color:var(--orange);border-color:rgba(255,138,61,.35)}
+.status.done{color:var(--cyan);border-color:rgba(79,216,255,.35)}
+.port{color:var(--dim)}
+.svc h3{font-size:30px;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.svc .sub{color:var(--muted);font-size:15px;margin-bottom:16px}
+.svc ul{list-style:none;display:grid;gap:9px;margin-bottom:18px}
+.svc li{color:#c3c9d2;font-size:15px;padding-left:20px;position:relative}
+.svc li::before{content:"→";position:absolute;left:0;color:var(--lime);font-family:var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:6px;background:#161a21;color:#aab2bd;border:1px solid var(--line)}
+.dates{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:16px}
+.arch{border:1px solid var(--line);border-radius:12px;background:#090b0e;padding:10px;align-self:center}
+.arch svg{width:100%;height:auto;display:block}
+.arch .cap{font-family:var(--mono);font-size:11px;color:var(--dim);padding:6px 4px 2px}
+
+/* ---------- SKILLS (dependency tree) ---------- */
+.skills{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+@media (max-width:900px){.skills{grid-template-columns:1fr}}
+.tree{font-family:var(--mono);font-size:14px;line-height:1.9;padding:20px 22px;white-space:pre;overflow-x:auto}
+.tree .g{color:var(--lime);font-weight:500}
+.tree .d{color:#c3c9d2;cursor:default;transition:.15s;border-radius:4px;padding:1px 4px}
+.tree .d:hover{background:var(--lime);color:#000}
+.tree .t{color:var(--dim)}
+.tree .sc{color:var(--violet)}
+.side{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h4{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;font-weight:500}
+.bar-row{margin-bottom:14px}
+.bar-row .lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;margin-bottom:6px;color:#c3c9d2}
+.bar-row .lbl span:last-child{color:var(--dim)}
+.track{height:6px;background:#161a21;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--cyan));border-radius:99px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.gitlog{font-family:var(--mono);font-size:13px;line-height:1.7}
+.gitlog .c{display:grid;grid-template-columns:18px 1fr;gap:10px;margin-bottom:12px}
+.gitlog .gr{color:var(--lime);text-align:center}
+.gitlog .h{color:var(--orange)}
+.gitlog .msg{color:var(--text)}
+.gitlog .sm{color:var(--dim);font-size:12px}
+.badge{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#0b0d11}
+.badge .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:rgba(79,216,255,.1);color:var(--cyan);flex-shrink:0}
+.badge b{display:block;font-size:15px}
+.badge span{font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+/* ---------- CONTACT TERMINAL ---------- */
+.term{background:#050607;border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 40px 120px -40px rgba(196,255,77,.18)}
+.term .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.term .bar .lights{margin-right:8px}
+.term .bar .lights span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#termOut{height:380px;overflow-y:auto;padding:18px 20px;font-family:var(--mono);font-size:14px;line-height:1.7;cursor:text}
+#termOut .ln{white-space:pre-wrap;word-break:break-word}
+.pr{color:var(--lime)} .pa{color:var(--cyan)} .er{color:var(--pink)} .mu{color:var(--muted)} .ac{color:var(--lime)}
+#termOut a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+.inrow{display:flex;gap:8px;align-items:center}
+#termIn{flex:1;background:transparent;border:0;outline:0;color:var(--text);font-family:var(--mono);font-size:14px;caret-color:var(--lime)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.quick button{font-family:var(--mono);font-size:12px;background:var(--panel);border:1px solid var(--line2);color:var(--muted);padding:6px 11px;border-radius:6px;cursor:pointer;transition:.2s}
+.quick button:hover{color:#000;background:var(--lime);border-color:var(--lime)}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media (max-width:700px){.links{grid-template-columns:1fr}}
+.lnk{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--panel);display:flex;justify-content:space-between;align-items:center;transition:.25s}
+.lnk:hover{border-color:var(--lime);transform:translateY(-3px)}
+.lnk .t1{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+.lnk .t2{font-size:17px;margin-top:2px}
+.lnk .arr{font-size:22px;color:var(--lime);transition:transform .25s}
+.lnk:hover .arr{transform:translate(4px,-4px)}
+
+footer{max-width:1240px;margin:60px auto 0;padding:30px 28px 50px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+footer b{color:var(--lime);font-weight:500}
+
+/* marquee */
+.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;margin-top:80px;background:var(--bg2)}
+.marq-in{display:flex;gap:48px;width:max-content;animation:marq 40s linear infinite;font-size:clamp(26px,3.4vw,44px);font-weight:700;letter-spacing:-.03em}
+.marq-in span{color:transparent;-webkit-text-stroke:1px #3a4350}
+.marq-in span.f{color:var(--text);-webkit-text-stroke:0}
+.marq-in span.x{color:var(--lime);-webkit-text-stroke:0}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ BOOT SEQUENCE ============ -->
+<div id="boot" aria-hidden="true">
+<pre class="banner"> █████╗ ██████╗ ██╗████████╗██╗   ██╗ █████╗
+██╔══██╗██╔══██╗██║╚══██╔══╝╚██╗ ██╔╝██╔══██╗
+███████║██║  ██║██║   ██║    ╚████╔╝ ███████║
+██╔══██║██║  ██║██║   ██║     ╚██╔╝  ██╔══██║
+██║  ██║██████╔╝██║   ██║      ██║   ██║  ██║
+╚═╝  ╚═╝╚═════╝ ╚═╝   ╚═╝      ╚═╝   ╚═╝  ╚═╝</pre>
+<div class="ver"> :: Aditya Jadhav ::        (v2.0.0-RELEASE · Java 21 · Spring Boot)</div>
+<div id="bootLines"></div>
+<div class="skip">click or press any key to skip ↵</div>
+</div>
+
+<!-- ============ STATUS BAR ============ -->
+<header>
+  <div class="health">
+    <span class="dot"></span>
+    <span><b>aditya@prod</b> · healthy</span>
+    <span class="hide-sm">uptime <b id="uptime">2y</b></span>
+    <span class="hide-sm">region <b>ap-south-1 · Pune</b></span>
+  </div>
+  <nav id="nav">
+    <a href="#about"><span class="m">GET</span>/about</a>
+    <a href="#experience"><span class="m">GET</span>/experience</a>
+    <a href="#projects"><span class="m">GET</span>/services</a>
+    <a href="#skills"><span class="m">GET</span>/stack</a>
+    <a href="#contact"><span class="m">POST</span>/contact</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div>
+    <span class="eyebrow">● 200 OK <i>— open to backend roles</i></span>
+    <h1 class="name"><span>Aditya</span><span class="out">Jadhav<span class="cursor"></span></span></h1>
+    <div class="role"><span class="kw">public</span> <span class="kw">class</span> <span class="fn">BackendEngineer</span> <span class="kw">implements</span> <span class="typed" id="typed"></span></div>
+    <p class="tagline">I build the parts of software you never see, so the parts you do see <em>never break</em>. Microservices, workflow engines, secure APIs and event pipelines in Java &amp; Spring Boot.</p>
+    <div class="cta">
+      <a class="btn primary" href="#contact"><span class="verb">POST</span> /hire-me →</a>
+      <a class="btn" href="#projects"><span class="verb">GET</span> /services</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">⇩ resume.pdf</a>
+    </div>
+  </div>
+
+  <div class="topo rv">
+    <div class="topo-head"><span class="lights"><span></span><span></span><span></span></span><span>live-topology · aditya-cluster</span><span id="rps">0 req/s</span></div>
+    <span class="topo-hint">click to send traffic ⚡</span>
+    <canvas id="topoCanvas"></canvas>
+    <div class="tip" id="tip"></div>
+    <div class="reqlog" id="reqlog"></div>
+  </div>
+
+  <div class="metrics rv">
+    <div class="metric"><div class="k">experience</div><div class="v"><span data-count="2">0</span>+<small>yrs</small></div></div>
+    <div class="metric"><div class="k">products shipped</div><div class="v"><span data-count="4">0</span><small>prod</small></div></div>
+    <div class="metric"><div class="k">core stack</div><div class="v">Java<small>+Spring</small></div></div>
+    <div class="metric"><div class="k">certified</div><div class="v">SnowPro<small>core</small></div></div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="sh rv">
+    <div><div class="req"><span class="m">GET</span>/api/v1/engineer/aditya</div><h2>About<span>.json</span></h2></div>
+    <div class="resp"><b>200 OK</b> · application/json<br/>cache-control: no-store</div>
+  </div>
+  <div class="about">
+    <div class="code rv">
+      <div class="bar"><span>response.body</span><span>1.2 KB · 14ms</span></div>
+<pre><span class="pu">{</span>
+  <span class="k1">"name"</span><span class="pu">:</span> <span class="st">"Aditya Sanjay Jadhav"</span><span class="pu">,</span>
+  <span class="k1">"role"</span><span class="pu">:</span> <span class="st">"Java Backend Engineer"</span><span class="pu">,</span>
+  <span class="k1">"location"</span><span class="pu">:</span> <span class="st">"Pune, Maharashtra, IN"</span><span class="pu">,</span>
+  <span class="k1">"experienceYears"</span><span class="pu">:</span> <span class="nu">2</span><span class="pu">,</span>
+  <span class="k1">"currently"</span><span class="pu">:</span> <span class="pu">{</span>
+    <span class="k1">"company"</span><span class="pu">:</span> <span class="st">"Metafordata Technologies"</span><span class="pu">,</span>
+    <span class="k1">"building"</span><span class="pu">:</span> <span class="st">"Lumiq Data AI · Data Quality Platform"</span>
+  <span class="pu">},</span>
+  <span class="k1">"specialties"</span><span class="pu">:</span> <span class="pu">[</span>
+    <span class="st">"microservices"</span><span class="pu">,</span> <span class="st">"workflow-orchestration"</span><span class="pu">,</span>
+    <span class="st">"api-security"</span><span class="pu">,</span> <span class="st">"event-driven"</span><span class="pu">,</span> <span class="st">"data-quality"</span>
+  <span class="pu">],</span>
+  <span class="k1">"pagesAt3am"</span><span class="pu">:</span> <span class="bo">false</span><span class="pu">,</span>  <span class="cm">// that's the goal</span>
+  <span class="k1">"openToWork"</span><span class="pu">:</span> <span class="bo">true</span>
+<span class="pu">}</span></pre>
+    </div>
+    <div class="about-text rv">
+      <p>I'm a <strong>Java Backend Engineer</strong> with 2+ years of building the plumbing behind enterprise automation, data engineering and AI-driven products.</p>
+      <p>My favourite problems live <span class="hl">between services</span>: how a trigger fires, how a workflow resolves its inputs, how a local agent talks safely to the cloud, how a token proves who's calling.</p>
+      <p>I own features end to end, from API design and security through Docker deploys to debugging at 2 a.m., and I work closely with QA, DevOps and product.</p>
+      <div class="pills">
+        <span class="pill"><b>✓</b> JWT / OAuth 2.0</span>
+        <span class="pill"><b>✓</b> Kafka events</span>
+        <span class="pill"><b>✓</b> RBAC + audit logs</span>
+        <span class="pill"><b>✓</b> AWS + Docker</span>
+        <span class="pill"><b>✓</b> Snowflake ETL/ELT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="sh rv">
+    <div><div class="req"><span class="m">GET</span>/api/v1/experience?consume=career-events</div><h2>Experience<span>.log</span></h2></div>
+    <div class="resp"><b>200 OK</b> · topic: career-events<br/>partition 0 · lag 0</div>
+  </div>
+  <div class="topic rv">
+    <div class="topic-head">
+      <div><div class="mono" style="font-size:12px;color:var(--muted);margin-bottom:6px">producer: metafordata.backend</div><h3>Metafordata Technologies</h3><div style="color:var(--muted)">Backend Engineer · Pune</div></div>
+      <div class="meta"><span class="live">● consuming</span><br/>12/2024 → present</div>
+    </div>
+    <div class="events">
+      <div class="ev"><div class="off"><b>offset 0</b>design</div><div><div class="key">key: services.build</div><p>Design and develop backend services, REST APIs and microservices for enterprise automation, data engineering and AI-driven products using Java and Spring Boot.</p></div></div>
+      <div class="ev"><div class="off"><b>offset 1</b>orchestrate</div><div><div class="key">key: workflow.engine</div><p>Built workflow orchestration and execution: triggers, activity execution, dynamic inputs/outputs, agent communication, scheduling and backend integrations.</p></div></div>
+      <div class="ev"><div class="off"><b>offset 2</b>data</div><div><div class="key">key: data.quality</div><p>Developed data engineering and data-quality capabilities on PostgreSQL, Snowflake, SQL, Redis, Kafka and AWS infrastructure.</p></div></div>
+      <div class="ev"><div class="off"><b>offset 3</b>secure</div><div><div class="key">key: security.auth</div><p>Implemented JWT authentication, service-token validation, role-based access control, audit logging and secure API integration.</p></div></div>
+      <div class="ev"><div class="off"><b>offset 4</b>own</div><div><div class="key">key: ownership.e2e</div><p>Own features end to end: backend, frontend API integration, Docker-based deployment and troubleshooting, alongside developers, QA, DevOps and product.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="sh rv">
+    <div><div class="req"><span class="m">GET</span>/actuator/services</div><h2>Services<span>[4]</span></h2></div>
+    <div class="resp"><b>3 UP</b> · 1 PAUSED<br/>discovered via eureka</div>
+  </div>
+  <div class="svc-grid">
+    <!-- meta-flow -->
+    <article class="svc feat rv">
+      <div>
+        <div class="svc-top"><span class="status done">SHIPPED</span><span class="port">:8081 · 12/2024 – 07/2026</span></div>
+        <h3>meta-flow.ai</h3>
+        <div class="sub">Workflow orchestration platform connecting local agents with cloud services.</div>
+        <ul>
+          <li>Built and maintained the <b>Orchestrator</b> and <b>Trigger</b> microservices: execution, scheduling, trigger management and activity coordination.</li>
+          <li>Designed agent registration &amp; communication between locally deployed agents and cloud backends over secure REST.</li>
+          <li>Service-to-service auth with JWT service tokens: generation, validation, scopes.</li>
+          <li>Workflow engine internals: execution context, I/O resolution, dynamic code execution, agent-based flows.</li>
+          <li>OAuth connectors, a Web Recorder service and Chrome extensions that capture interactions and generate XPath selectors.</li>
+        </ul>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Microservices</span><span class="chip">JWT</span><span class="chip">OAuth</span><span class="chip">AWS</span></div>
+      </div>
+      <div class="arch">
+        <svg viewBox="0 0 420 300" font-family="JetBrains Mono, monospace" font-size="10">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4fd8ff"/></marker>
+          </defs>
+          <rect x="8" y="8" width="404" height="284" rx="10" fill="none" stroke="#1c212a" stroke-dasharray="4 4"/>
+          <text x="20" y="28" fill="#555e6b">cloud · aws</text>
+          <rect x="260" y="40" width="140" height="150" rx="8" fill="none" stroke="#272e3a"/>
+          <text x="20" y="282" fill="#555e6b">on-prem · local agents</text>
+          <g>
+            <rect x="150" y="56" width="96" height="34" rx="6" fill="#0f1217" stroke="#c4ff4d"/><text x="198" y="77" text-anchor="middle" fill="#e8ebef">Trigger svc</text>
+            <rect x="150" y="122" width="96" height="34" rx="6" fill="#0f1217" stroke="#c4ff4d"/><text x="198" y="143" text-anchor="middle" fill="#e8ebef">Orchestrator</text>
+            <rect x="275" y="56" width="110" height="30" rx="6" fill="#0f1217" stroke="#272e3a"/><text x="330" y="75" text-anchor="middle" fill="#8a93a0">Auth · JWT svc</text>
+            <rect x="275" y="100" width="110" height="30" rx="6" fill="#0f1217" stroke="#272e3a"/><text x="330" y="119" text-anchor="middle" fill="#8a93a0">Connectors · OAuth</text>
+            <rect x="275" y="144" width="110" height="30" rx="6" fill="#0f1217" stroke="#272e3a"/><text x="330" y="163" text-anchor="middle" fill="#8a93a0">PostgreSQL</text>
+            <rect x="24" y="88" width="96" height="34" rx="6" fill="#0f1217" stroke="#272e3a"/><text x="72" y="109" text-anchor="middle" fill="#8a93a0">Scheduler</text>
+            <rect x="60" y="222" width="100" height="34" rx="6" fill="#0f1217" stroke="#ff8a3d"/><text x="110" y="243" text-anchor="middle" fill="#e8ebef">Local Agent</text>
+            <rect x="230" y="222" width="120" height="34" rx="6" fill="#0f1217" stroke="#ff8a3d"/><text x="290" y="243" text-anchor="middle" fill="#e8ebef">Web Recorder ext</text>
+          </g>
+          <g stroke="#4fd8ff" stroke-width="1.2" fill="none" marker-end="url(#ah)">
+            <path d="M120 100 L150 76"/><path d="M198 90 L198 120"/><path d="M246 70 L273 70"/><path d="M246 136 L273 116"/><path d="M246 146 L273 158"/>
+            <path class="flow" d="M110 220 C110 180,160 170,190 158" stroke="#ff8a3d" stroke-dasharray="4 4"/>
+            <path class="flow" d="M290 220 C290 200,250 170,238 158" stroke="#ff8a3d" stroke-dasharray="4 4"/>
+          </g>
+          <text x="118" y="196" fill="#ff8a3d" font-size="9">REST + service token</text>
+        </svg>
+        <div class="cap">fig.1: simplified sketch of the agent ↔ cloud architecture he worked on</div>
+      </div>
+    </article>
+
+    <article class="svc rv">
+      <div class="svc-top"><span class="status">RUNNING</span><span class="port">:8082 · 08/2026 – now</span></div>
+      <h3>Lumiq Data AI</h3>
+      <div class="sub">Data Quality Platform.</div>
+      <ul>
+        <li>Backend modules for connections, dataset catalogue, PII review, lineage, quality rules, executions, scores, anomalies, incidents and alerts.</li>
+        <li>RBAC, tenant management, audit logging and AI-assisted rule suggestions, shipped fast with prompt engineering &amp; Claude Code.</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">Celery</span><span class="chip">Temporal</span><span class="chip">Snowflake</span></div>
+    </article>
+
+    <article class="svc rv">
+      <div class="svc-top"><span class="status done">SHIPPED</span><span class="port">:8083 · 10/2025 – 02/2026</span></div>
+      <h3>Cetasika</h3>
+      <div class="sub">Healthcare app backend.</div>
+      <ul>
+        <li>Kafka-based notification service with FCM token storage, rotation and push delivery to a React Native app.</li>
+        <li>Optimized the Doctor Service APIs and workflows.</li>
+      </ul>
+      <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Kafka</span><span class="chip">Firebase FCM</span><span class="chip">REST</span></div>
+    </article>
+
+    <article class="svc rv" style="grid-column:span 6">
+      <div class="svc-top"><span class="status paused">PAUSED</span><span class="port">:8084 · 05/2025 – 10/2025</span></div>
+      <h3>Orgifee</h3>
+      <div class="sub">Agri supply-chain platform. Not live yet; development paused.</div>
+      <ul>
+        <li>JWT-secured microservices with Eureka discovery, API Gateway and PostgreSQL for farmer onboarding, distributor management and supply-chain workflows, integrated with a mobile app over REST.</li>
+      </ul>
+      <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Eureka</span><span class="chip">API Gateway</span><span class="chip">PostgreSQL</span><span class="chip">JWT</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="sh rv">
+    <div><div class="req"><span class="m">GET</span>/api/v1/stack · $ mvn dependency:tree</div><h2>Stack<span>.xml</span></h2></div>
+    <div class="resp"><b>BUILD SUCCESS</b><br/>0 vulnerabilities found</div>
+  </div>
+  <div class="skills">
+    <div class="code rv">
+      <div class="bar"><span>[INFO] dev.aditya:backend-engineer:jar:2.0.0</span><span>tree</span></div>
+      <div class="tree" id="tree"></div>
+    </div>
+    <div class="side">
+      <div class="card rv">
+        <h4>// heap usage by domain</h4>
+        <div id="bars"></div>
+      </div>
+      <div class="card rv">
+        <h4>$ git log --education</h4>
+        <div class="gitlog">
+          <div class="c"><span class="gr">*</span><div><span class="h">a7f3c21</span> <span class="msg">MSc Computer Science</span><div class="sm">SGM College, Karad · 2026 → 2028 · in progress</div></div></div>
+          <div class="c"><span class="gr">*</span><div><span class="h">5e09b14</span> <span class="msg">BSc Computer Science · 77.7%</span><div class="sm">SGM College, Karad · 2021 → 2024</div></div></div>
+          <div class="c"><span class="gr">*</span><div><span class="h">1c2d8e0</span> <span class="msg">HSC 12th Grade · 82.17%</span><div class="sm">YC College, Karad · 2020 → 2021</div></div></div>
+        </div>
+      </div>
+      <div class="card rv">
+        <h4>// certificates.pem</h4>
+        <div class="badge"><div class="ic">❄</div><div><b>SnowPro Core Certification</b><span>Snowflake</span></div></div>
+        <div class="badge"><div class="ic" style="color:var(--orange);background:rgba(255,138,61,.1)">☕</div><div><b>Java Full Stack Developer</b><span>Codenera Pvt Ltd · 2024</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="sh rv">
+    <div><div class="req"><span class="m post">POST</span>/api/v1/contact</div><h2>Let's talk<span>;</span></h2></div>
+    <div class="resp"><b>202 Accepted</b><br/>response time: usually same day</div>
+  </div>
+  <div class="term rv">
+    <div class="bar"><span class="lights"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></span>guest@aditya-portfolio: ~ (zsh)</div>
+    <div id="termOut"></div>
+    <div class="quick" id="quick"></div>
+  </div>
+  <div class="links rv">
+    <a class="lnk" href="mailto:adi7476007@gmail.com"><div><div class="t1">email</div><div class="t2">adi7476007@gmail.com</div></div><span class="arr">↗</span></a>
+    <a class="lnk" href="https://linkedin.com/in/adiitya007" target="_blank" rel="noopener"><div><div class="t1">linkedin</div><div class="t2">/in/adiitya007</div></div><span class="arr">↗</span></a>
+    <a class="lnk" href="https://github.com/adiitya7476" target="_blank" rel="noopener"><div><div class="t1">github</div><div class="t2">@adiitya7476</div></div><span class="arr">↗</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>HTTP/1.1 <b>200 OK</b> · © <span id="yr"></span> Aditya Jadhav</span>
+  <span>no 500s were harmed in the making of this site</span>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent = new Date().getFullYear();
+
+/* ---------- spotlight follows mouse ---------- */
+addEventListener('pointermove', e => {
+  document.body.style.setProperty('--mx', e.clientX + 'px');
+  document.body.style.setProperty('--my', e.clientY + 'px');
+});
+
+/* ---------- BOOT ---------- */
+(function boot(){
+  const el = $('#boot'), out = $('#bootLines');
+  if (sessionStorage.getItem('booted') || reduce) { el.remove(); start(); return; }
+  const now = () => new Date().toISOString().replace('T',' ').slice(0,23);
+  const L = [
+    ['info','INFO','c.a.j.AdityaJadhavApplication','Starting AdityaJadhavApplication using Java 21 (PID 7476)'],
+    ['info','INFO','c.a.j.AdityaJadhavApplication','No active profile set, falling back to: "open-to-work"'],
+    ['info','INFO','o.s.c.n.eureka.DiscoveryClient','Registering services: orchestrator, trigger, notification, dq-platform'],
+    ['info','INFO','o.s.s.web.SecurityFilterChain','JWT + OAuth2 filter chain configured · RBAC enabled'],
+    ['info','INFO','o.a.k.clients.consumer.Consumer','Subscribed to topic(s): career-events, coffee-events'],
+    ['info','INFO','com.zaxxer.hikari.HikariPool','HikariPool-1 - Start completed (PostgreSQL)'],
+    ['warn','WARN','c.a.j.config.SleepScheduler','Sleep schedule not found. Defaulting to "after the deploy"'],
+    ['info','INFO','o.s.b.w.e.tomcat.TomcatWebServer','Tomcat started on port 8080 (http) with context path \'/\''],
+    ['info','INFO','c.a.j.AdityaJadhavApplication','Started AdityaJadhavApplication in 2.41 seconds ✓'],
+  ];
+  let i = 0, done = false;
+  const finish = () => { if (done) return; done = true; sessionStorage.setItem('booted','1'); el.classList.add('done'); setTimeout(()=>el.remove(),700); start(); };
+  (function next(){
+    if (done) return;
+    if (i >= L.length) return setTimeout(finish, 550);
+    const [c,lv,cls,msg] = L[i++];
+    const d = document.createElement('div'); d.className = 'l';
+    d.innerHTML = `<span class="ts">${now()}</span>  <span class="${c}">${lv.padEnd(5)}</span> 7476 --- [main] <span class="cls">${cls.padEnd(34)}</span> : ${msg}`;
+    out.appendChild(d);
+    setTimeout(next, 140 + Math.random()*180);
+  })();
+  el.addEventListener('click', finish);
+  addEventListener('keydown', finish, {once:true});
+})();
+
+let started = false;
+function start(){
+  if (started) return; started = true;
+  typer(); topology(); reveals(); counters(); uptime(); marquee(); tree(); terminal(); navSpy(); tilt();
+}
+
+/* ---------- typed interfaces ---------- */
+function typer(){
+  const words = ['Scalable','Secure','EventDriven','Observable','Resilient','CoffeePowered'];
+  const el = $('#typed'); let w = 0, c = 0, del = false;
+  (function tick(){
+    const word = words[w];
+    el.textContent = word.slice(0, c) + ' {';
+    if (!del && c === word.length) { del = true; return setTimeout(tick, 1600); }
+    if (del && c === 0) { del = false; w = (w+1) % words.length; }
+    c += del ? -1 : 1;
+    setTimeout(tick, del ? 40 : 85);
+  })();
+}
+
+/* ---------- uptime since first commit (approx Dec 2024 + internship before → '2+ yrs') ---------- */
+function uptime(){
+  const since = new Date('2024-06-01T09:00:00+05:30');
+  const el = $('#uptime');
+  const f = () => {
+    let s = Math.floor((Date.now() - since) / 1000);
+    const y = Math.floor(s / 31557600); s -= y*31557600;
+    const d = Math.floor(s / 86400); s -= d*86400;
+    const h = String(Math.floor(s/3600)).padStart(2,'0'), m = String(Math.floor(s%3600/60)).padStart(2,'0'), sec = String(s%60).padStart(2,'0');
+    el.textContent = `${y}y ${d}d ${h}:${m}:${sec}`;
+  };
+  f(); setInterval(f, 1000);
+}
+
+/* ---------- live topology ---------- */
+function topology(){
+  const cv = $('#topoCanvas'), ctx = cv.getContext('2d'), tip = $('#tip'), log = $('#reqlog');
+  const N = {
+    client:{x:.07,y:.5,l:'Client',c:'#e8ebef',d:'React Native app, web UI or a local agent.'},
+    gw:{x:.24,y:.5,l:'API Gateway',c:'#4fd8ff',d:'Single entry point. Routing and rate limits, backed by Eureka discovery.'},
+    auth:{x:.42,y:.15,l:'Auth · JWT',c:'#9b7bff',d:'JWT + OAuth 2.0, service tokens with scopes, RBAC, audit logging.'},
+    orch:{x:.46,y:.5,l:'Orchestrator',c:'#c4ff4d',d:'Workflow execution engine: context, I/O resolution, activity coordination.'},
+    trig:{x:.42,y:.85,l:'Trigger',c:'#c4ff4d',d:'Scheduling & trigger management for workflows.'},
+    kafka:{x:.66,y:.5,l:'Kafka',c:'#ff8a3d',d:'Event backbone for notifications and async pipelines.'},
+    redis:{x:.66,y:.15,l:'Redis',c:'#ff5c8a',d:'Caching and fast state.'},
+    agent:{x:.66,y:.85,l:'Local Agent',c:'#ff8a3d',d:'On-prem agents talking to the cloud over secure REST.'},
+    pg:{x:.88,y:.32,l:'PostgreSQL',c:'#4fd8ff',d:'Primary relational store (JPA / Hibernate / JDBC).'},
+    fcm:{x:.88,y:.6,l:'FCM Push',c:'#e8ebef',d:'Kafka-driven push notifications with token rotation.'},
+    snow:{x:.88,y:.86,l:'Snowflake',c:'#4fd8ff',d:'Warehouse for ETL/ELT & data-quality checks.'},
+  };
+  const E = [['client','gw'],['gw','auth'],['gw','orch'],['gw','trig'],['trig','orch'],['orch','redis'],['orch','kafka'],['orch','agent'],['kafka','pg'],['kafka','fcm'],['kafka','snow'],['auth','redis'],['orch','pg']];
+  const R = [
+    {p:['client','gw','auth','gw','orch','pg'],m:'POST',u:'/api/workflows/run'},
+    {p:['client','gw','trig','orch','kafka','fcm'],m:'POST',u:'/api/triggers/fire'},
+    {p:['client','gw','orch','agent'],m:'POST',u:'/agents/exec'},
+    {p:['client','gw','orch','redis'],m:'GET',u:'/api/executions/{id}'},
+    {p:['client','gw','auth','redis'],m:'POST',u:'/oauth/token'},
+    {p:['client','gw','orch','kafka','snow'],m:'POST',u:'/dq/rules/execute'},
+    {p:['client','gw','orch','kafka','pg'],m:'GET',u:'/api/audit-logs'},
+    {p:['client','gw','auth'],m:'GET',u:'/api/admin/users',s:403},
+  ];
+  let W, H, dpr, packets = [], pulses = {}, hover = null, count = 0;
+  function size(){ dpr = Math.min(devicePixelRatio||1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  size(); addEventListener('resize', size);
+  const P = k => ({x: N[k].x*W, y: N[k].y*H});
+  function spawn(r){
+    r = r || R[Math.floor(Math.random()*R.length)];
+    packets.push({r, seg:0, t:0, sp:.018 + Math.random()*.02, t0:performance.now()});
+  }
+  function addLog(r, ms){
+    const st = r.s || (Math.random() < .04 ? 429 : r.m==='POST' ? 201 : 200);
+    const d = document.createElement('div');
+    d.innerHTML = `<span class="${st<400?'s2':'s4'}">${st}</span> <span class="mth">${r.m.padEnd(4)}</span> ${r.u} <span class="lat">${ms}ms</span>`;
+    log.appendChild(d); while (log.children.length > 8) log.firstChild.remove();
+    count++;
+  }
+  setInterval(()=>{ $('#rps').textContent = count + ' req/s'; count = 0; }, 1000);
+  cv.addEventListener('click', ()=>{ for (let i=0;i<10;i++) setTimeout(()=>spawn(), i*45); });
+  cv.addEventListener('mousemove', e => {
+    const b = cv.getBoundingClientRect(), mx = e.clientX-b.left, my = e.clientY-b.top;
+    hover = null;
+    for (const k in N){ const p = P(k); if (Math.hypot(p.x-mx,p.y-my) < 26){ hover = k; break; } }
+    if (hover){ tip.innerHTML = `<b>${N[hover].l}</b>${N[hover].d}`; tip.style.opacity = 1;
+      tip.style.left = Math.min(mx+14, W-230) + 'px'; tip.style.top = (my+60) + 'px'; }
+    else tip.style.opacity = 0;
+  });
+  cv.addEventListener('mouseleave', ()=>{ hover=null; tip.style.opacity=0; });
+  let last = 0;
+  function frame(ts){
+    ctx.clearRect(0,0,W,H);
+    // edges
+    for (const [a,b] of E){
+      const A = P(a), B = P(b), hl = hover && (hover===a||hover===b);
+      ctx.strokeStyle = hl ? 'rgba(196,255,77,.55)' : 'rgba(80,92,110,.35)'; ctx.lineWidth = hl?1.5:1;
+      ctx.setLineDash([3,5]); ctx.lineDashOffset = -ts/60;
+      ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    // packets
+    packets = packets.filter(pk => {
+      const p = pk.r.p, A = P(p[pk.seg]), B = P(p[pk.seg+1]);
+      pk.t += pk.sp;
+      if (pk.t >= 1){ pulses[p[pk.seg+1]] = 1; pk.seg++; pk.t = 0;
+        if (pk.seg >= p.length-1){ addLog(pk.r, Math.round((performance.now()-pk.t0)/12)+3); return false; } }
+      const x = A.x+(B.x-A.x)*pk.t, y = A.y+(B.y-A.y)*pk.t, col = pk.r.s ? '#ff5c8a' : N[p[pk.seg+1]].c;
+      const g = ctx.createRadialGradient(x,y,0,x,y,12); g.addColorStop(0,col); g.addColorStop(1,'transparent');
+      ctx.fillStyle = g; ctx.globalAlpha=.35; ctx.beginPath(); ctx.arc(x,y,12,0,7); ctx.fill(); ctx.globalAlpha=1;
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x,y,2.8,0,7); ctx.fill();
+      return true;
+    });
+    // nodes
+    const sm = W < 520; ctx.font = `500 ${sm?9:11}px JetBrains Mono, monospace`; ctx.textAlign = 'center';
+    for (const k in N){
+      const {x,y} = P(k), n = N[k], pu = pulses[k]||0, r = 7 + pu*6, hv = hover===k;
+      if (pu){ ctx.strokeStyle = n.c; ctx.globalAlpha = pu*.8; ctx.beginPath(); ctx.arc(x,y,10+(1-pu)*18,0,7); ctx.stroke(); ctx.globalAlpha = 1; pulses[k] = Math.max(0, pu-.04); }
+      ctx.fillStyle = '#07080a'; ctx.strokeStyle = n.c; ctx.lineWidth = hv?2.5:1.5;
+      ctx.beginPath(); ctx.arc(x,y,hv?11:r,0,7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = n.c; ctx.beginPath(); ctx.arc(x,y,2.5,0,7); ctx.fill();
+      ctx.fillStyle = hv ? '#fff' : '#8a93a0'; ctx.fillText(n.l, x, y + ((n.y>.7 || (sm && k==='gw')) ? -18 : 26));
+    }
+    if (ts - last > 380 && !document.hidden){ spawn(); last = ts; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- scroll reveal ---------- */
+function reveals(){
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in');
+    e.target.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%'); io.unobserve(e.target);} }), {threshold:.12});
+  $$('.rv').forEach(el => io.observe(el));
+}
+function counters(){
+  $$('[data-count]').forEach(el => { const n = +el.dataset.count; let i = 0; const t = setInterval(()=>{ el.textContent = ++i; if (i>=n) clearInterval(t); }, 300); });
+}
+function marquee(){
+  const items = ['Spring Boot','Microservices','Kafka','PostgreSQL','JWT · OAuth2','AWS','Docker','Redis','Snowflake','Hibernate','REST APIs','Eureka','JUnit 5'];
+  const html = items.map((t,i)=>`<span class="${i%3===0?'f':''}">${t}</span><span class="x">✦</span>`).join('');
+  $('#marq').innerHTML = html + html;
+}
+
+/* ---------- dependency tree ---------- */
+function tree(){
+  const G = {
+    'lang':['java (core + advanced)','sql','javascript','python · fastapi'],
+    'frameworks':['spring-boot','spring-mvc','spring-security','hibernate','spring-data-jpa'],
+    'architecture':['microservices','rest-apis','eureka-discovery','api-gateway','event-driven-design'],
+    'security':['jwt','oauth-2.0','rbac','audit-logging'],
+    'data-messaging':['postgresql','mysql','jdbc','redis','apache-kafka','snowflake','etl-elt · warehousing'],
+    'cloud-devops':['aws','docker','maven','git · github · gitlab','postman'],
+    'testing':['junit-5','mockito'],
+    'fundamentals':['oop','dsa','multithreading','concurrency'],
+  };
+  const keys = Object.keys(G); let s = '<span class="t">[INFO] </span><span class="g">dev.aditya:backend-engineer:jar:2.0.0</span>\n';
+  keys.forEach((k,i) => {
+    const lastG = i === keys.length-1;
+    s += `<span class="t">[INFO] ${lastG?'\\-':'+-'} </span><span class="g">dev.aditya:${k}</span><span class="sc">:compile</span>\n`;
+    G[k].forEach((d,j) => {
+      const lastD = j === G[k].length-1;
+      s += `<span class="t">[INFO] ${lastG?'   ':'|  '}${lastD?'\\-':'+-'} </span><span class="d">${d}</span>\n`;
+    });
+  });
+  s += '<span class="t">[INFO] ------------------------------------------------</span>\n<span class="t">[INFO] </span><span class="g">BUILD SUCCESS</span>';
+  $('#tree').innerHTML = s;
+  const bars = [['Java · Spring Boot',95],['Microservices · REST',90],['Security · JWT/OAuth',85],['PostgreSQL · SQL',85],['Kafka · Event-driven',78],['AWS · Docker',72],['Snowflake · ETL',70],['Python · FastAPI',62]];
+  $('#bars').innerHTML = bars.map(([l,v]) => `<div class="bar-row"><div class="lbl"><span>${l}</span><span>${v}%</span></div><div class="track"><div class="fill" data-w="${v}"></div></div></div>`).join('');
+}
+
+/* ---------- terminal ---------- */
+function terminal(){
+  const out = $('#termOut');
+  const email = 'adi7476007@gmail.com';
+  const C = {
+    help: () => [
+      '<span class="ac">available commands</span>',
+      '  <span class="pa">whoami</span>       who is this guy',
+      '  <span class="pa">skills</span>       what he builds with',
+      '  <span class="pa">projects</span>     services in production',
+      '  <span class="pa">experience</span>   where he works',
+      '  <span class="pa">contact</span>      ways to reach him',
+      '  <span class="pa">resume</span>       download resume.pdf',
+      '  <span class="pa">hire</span>         the important one',
+      '  <span class="pa">clear</span>        clear screen',
+      '<span class="mu">  …and a few easter eggs. try "coffee" or "sudo".</span>'],
+    whoami: () => ['Aditya Sanjay Jadhav: Java Backend Engineer, Pune 🇮🇳','2+ yrs building microservices, workflow engines and secure APIs.'],
+    skills: () => ['<span class="ac">java</span> spring-boot spring-security hibernate jpa','<span class="ac">arch</span> microservices rest eureka api-gateway event-driven','<span class="ac">data</span> postgresql mysql redis kafka snowflake','<span class="ac">ops </span> aws docker maven git','<span class="ac">test</span> junit5 mockito'],
+    projects: () => ['<span class="ac">●</span> meta-flow.ai      workflow orchestration  <span class="mu">[shipped]</span>','<span class="ac">●</span> lumiq-data-ai     data quality platform   <span class="mu">[running]</span>','<span class="ac">●</span> cetasika          kafka notifications     <span class="mu">[shipped]</span>','<span class="pa">●</span> orgifee           agri supply-chain       <span class="mu">[paused]</span>'],
+    experience: () => ['Metafordata Technologies · Backend Engineer · 12/2024 → present'],
+    contact: () => [`email     <a href="mailto:${email}">${email}</a>`,'linkedin  <a href="https://linkedin.com/in/adiitya007" target="_blank" rel="noopener">linkedin.com/in/adiitya007</a>','github    <a href="https://github.com/adiitya7476" target="_blank" rel="noopener">github.com/adiitya7476</a>'],
+    resume: () => { window.open('resume.pdf','_blank'); return ['opening resume.pdf …']; },
+    hire: () => ['<span class="mu">$ curl -X POST https://aditya.dev/api/hire \\</span>','<span class="mu">    -H "Content-Type: application/json" \\</span>','<span class="mu">    -d \'{"role":"Backend Engineer","excited":true}\'</span>','',
+      '<span class="ac">HTTP/1.1 201 Created</span>','{ "status": "let\'s build something reliable", "next": "check your inbox" }',
+      `<span class="mu">opening mail client → ${email}</span>`],
+    coffee: () => ['<span class="er">HTTP/1.1 418 I\'m a teapot</span>','just kidding. ☕ brewing… fuel level restored to 100%.'],
+    sudo: () => ['<span class="er">[sudo] password for guest:</span> nice try. permission denied: requires ROLE_RECRUITER 😄'],
+    ls: () => ['about.json  experience.log  services/  stack.xml  resume.pdf'],
+    'rm': () => ['<span class="er">rm: refusing to delete production.</span> that\'s why you hire a backend engineer.'],
+    exit: () => ['there is no exit. only <span class="pa">hire</span>.'],
+    clear: () => { out.innerHTML = ''; prompt(); return null; },
+  };
+  function line(html){ const d = document.createElement('div'); d.className='ln'; d.innerHTML = html; out.insertBefore(d, out.querySelector('.inrow')); }
+  function prompt(){
+    const row = document.createElement('div'); row.className = 'inrow';
+    row.innerHTML = '<span class="pr">➜</span> <span class="pa">~</span> <input id="termIn" autocomplete="off" spellcheck="false" aria-label="terminal input" />';
+    out.appendChild(row);
+    const inp = row.querySelector('input');
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter'){ run(inp.value); }
+    });
+  }
+  function run(raw){
+    const v = raw.trim(), cmd = v.split(/\s+/)[0].toLowerCase();
+    const old = out.querySelector('.inrow'); old.remove();
+    line(`<span class="pr">➜</span> <span class="pa">~</span> ${v.replace(/</g,'&lt;')}`);
+    if (cmd === 'clear'){ out.innerHTML=''; prompt(); focus(); return; }
+    prompt();
+    if (!cmd){ focus(); return; }
+    const fn = C[cmd];
+    const res = fn ? fn() : [`<span class="er">zsh: command not found: ${cmd.replace(/</g,'&lt;')}</span> · try <span class="pa">help</span>`];
+    if (res) res.forEach(r => line(r));
+    if (cmd === 'hire') setTimeout(()=> location.href = `mailto:${email}?subject=${encodeURIComponent("Let's work together")}`, 900);
+    out.scrollTop = out.scrollHeight; focus();
+  }
+  function focus(){ const i = $('#termIn'); if (i && document.activeElement !== i) i.focus({preventScroll:true}); }
+  prompt();
+  ['Last login: ' + new Date().toDateString() + ' on ttys007','Welcome! Type <span class="pa">help</span> to see what you can do, or tap a command below.',''].forEach(line);
+  out.addEventListener('click', focus);
+  $('#quick').innerHTML = ['help','whoami','projects','skills','contact','hire'].map(c=>`<button data-c="${c}">${c}</button>`).join('');
+  $('#quick').addEventListener('click', e => { const c = e.target.dataset.c; if (c) run(c); });
+}
+
+/* ---------- nav scroll-spy ---------- */
+function navSpy(){
+  const links = $$('#nav a');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+e.target.id)); } }), {rootMargin:'-45% 0px -50% 0px'});
+  ['about','experience','projects','skills','contact'].forEach(id => io.observe(document.getElementById(id)));
+}
+
+/* ---------- card spotlight + tilt ---------- */
+function tilt(){
+  $$('.svc').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const b = c.getBoundingClientRect(), x = e.clientX-b.left, y = e.clientY-b.top;
+      c.style.setProperty('--x', x+'px'); c.style.setProperty('--y', y+'px');
+      if (!reduce && !c.classList.contains('feat')) c.style.transform = `perspective(900px) rotateX(${(y/b.height-.5)*-4}deg) rotateY(${(x/b.width-.5)*4}deg)`;
+    });
+    c.addEventListener('pointerleave', () => c.style.transform = '');
+  });
+}
+</script>
+</body>
+</html>
