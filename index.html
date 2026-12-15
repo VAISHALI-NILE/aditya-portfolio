@@ -4,218 +4,185 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Aditya Jadhav — Java Backend Engineer</title>
-<meta name="claude:search" content="A light, editorial personal portfolio for a Java backend engineer in cream and sage green. It pairs a large serif headline with a live animated microservices diagram, numbered sections for expertise, selected projects, a workflow case study with a running execution log, a toolkit grid, approach steps, credentials and a contact call to action." />
-<meta name="description" content="Aditya Jadhav — Java Backend Engineer building microservices, workflow orchestration and secure APIs with Spring Boot, Kafka, PostgreSQL and AWS." />
+<meta name="claude:search" content="A calm, editorial personal portfolio for a Java backend engineer, set in a classic serif on warm cream with sage green. It has a hand-underlined headline beside a small live service map, then expertise, selected projects, a workflow case study with a running execution log, experience, toolkit, approach, education and a contact section." />
+<meta name="description" content="Aditya Jadhav — Java Backend Engineer in Pune building microservices, workflow orchestration and secure APIs with Spring Boot, Kafka, PostgreSQL and AWS." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
 :root{
   color-scheme:light;
-  --bg:#f4f3ee; --band:#e7ebe1; --card:#fbfbf8; --line:#dfe2d8; --line2:#cfd5c7;
-  --ink:#141c16; --ink2:#3d463f; --muted:#6c756d;
-  --sage:#7da776; --sage-d:#557f50; --sage-l:#c9dcc3;
-  --navy:#0e1830; --navy2:#16233f; --navy-line:#26365a;
-  --serif:'Instrument Serif',Georgia,serif;
-  --head:'Inter Tight',system-ui,sans-serif;
-  --sans:'Inter',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --bg:#f5f3ec; --band:#ebeee4; --paper:#fbfaf6; --line:#dcdcd0; --line2:#c9cbbd;
+  --ink:#1b211c; --ink2:#434a44; --muted:#717870;
+  --sage:#6f9a68; --sage-d:#4d7548; --sage-l:#d3e1cd;
+  --navy:#111a2e; --navy-line:#25324d;
+  --serif:'Newsreader',Georgia,serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-feature-settings:"kern","liga"}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--sage-l)}
-:focus-visible{outline:2px solid var(--sage-d);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-@media(max-width:600px){.wrap{padding:0 18px}}
-.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sage-d)}
-h2{font:700 clamp(32px,4vw,48px)/1.05 var(--head);letter-spacing:-.025em}
-.band{background:var(--band);border-block:1px solid var(--line)}
-section{padding:88px 0}
+:focus-visible{outline:2px solid var(--sage-d);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 36px}
+@media(max-width:600px){.wrap{padding:0 20px}}
+section{padding:96px 0}
+.band{background:var(--band)}
+h2{font:400 clamp(32px,3.8vw,48px)/1.08 var(--serif);letter-spacing:-.005em}
+h2 i{color:var(--sage-d)}
+.kicker{display:flex;gap:10px;align-items:baseline;font:500 14px/1 var(--sans);color:var(--ink2);margin-bottom:18px}
+.kicker span{font:italic 400 20px/1 var(--serif);color:var(--sage-d)}
+.u{background:linear-gradient(var(--sage),var(--sage)) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .3s}
+.u:hover{background-size:0 1px}
 
-/* nav */
-header{position:sticky;top:0;z-index:20;background:rgba(244,243,238,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
-.brand{display:flex;align-items:center;gap:12px}
-.mono-mark{font:400 34px/1 var(--serif);letter-spacing:-.06em}
-.brand b{display:block;font:700 13px/1.2 var(--head);letter-spacing:.08em}
-.brand small{display:block;font:500 10.5px/1.3 var(--sans);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
-nav{display:flex;gap:32px;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
-nav a{color:var(--ink2);padding:8px 0;transition:color .2s}
-nav a:hover,nav a.on{color:var(--sage-d)}
-.pill{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font:600 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;transition:transform .2s,background .2s,box-shadow .2s;border:1px solid transparent;white-space:nowrap}
-.pill:hover{transform:translateY(-2px)}
-.pill.dark{background:var(--ink);color:#fff}
-.pill.sage{background:var(--sage);color:#fff;box-shadow:0 10px 30px -12px rgba(85,127,80,.7)}
-.pill.ghost{border-color:var(--line2);background:var(--card)}
-@media(max-width:900px){nav{display:none}}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(245,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand b{font:500 22px/1 var(--serif)}
+.brand small{font-size:13px;color:var(--muted)}
+nav{display:flex;gap:28px;font-size:14.5px;color:var(--ink2)}
+nav a{position:relative;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--sage-d);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:hover::after,nav a.on::after{transform:none}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:8px;font:500 15px/1 var(--sans);border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--sage-d);border-color:var(--sage-d)}
+.btn.line:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){nav{display:none}.brand small{display:none}}
 
 /* hero */
-.hero{padding:56px 0 0;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:600px}
-.hero h1{font:400 clamp(52px,7vw,96px)/.98 var(--serif);letter-spacing:-.035em;margin:22px 0 26px}
-.hero h1 em{color:var(--sage);font-style:normal;display:block}
-.hero p.lede{font-size:17px;color:var(--ink2);max-width:500px}
-.hero p.lede b{color:var(--sage-d);font-weight:600}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 30px}
-.tags{display:flex;gap:10px;flex-wrap:wrap;font:600 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-.tags span+span::before{content:"·";margin-right:10px;color:var(--muted)}
-.visual{position:relative;height:560px}
-.circle{position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#cfe2c8,#a9c9a1 70%);right:40px;top:40px}
-.ring{position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid var(--line2);right:0;top:0}
-.vtext{position:absolute;right:-6px;top:40px;writing-mode:vertical-rl;font:600 10.5px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--sage-d)}
-.screen{position:absolute;left:0;right:70px;top:120px;background:var(--navy);border-radius:18px;border:1px solid var(--navy-line);box-shadow:0 40px 80px -30px rgba(14,24,48,.55),0 0 0 6px rgba(255,255,255,.35);transform:rotate(-4deg);overflow:hidden;color:#dfe6f5}
-.screen .top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--navy-line);font:500 11px/1 var(--mono);color:#8b9ac0}
-.screen .top i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sage);margin-right:8px;box-shadow:0 0 8px var(--sage)}
-.dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3a4a70;margin-left:5px}
-#topo{display:block;width:100%;height:250px;cursor:pointer}
-.screen .log{font:500 11px/1.7 var(--mono);padding:8px 16px 12px;height:64px;overflow:hidden;color:#8b9ac0;border-top:1px solid var(--navy-line);white-space:pre}
-.ok{color:#9fd398}.warn{color:#f0b37a}
-.glass{position:absolute;right:0;bottom:40px;width:230px;padding:18px 20px;border-radius:16px;background:rgba(251,251,248,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 50px -20px rgba(20,28,22,.35)}
-.glass small{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.glass b{display:block;font:700 19px/1.25 var(--head);margin:8px 0 14px}
-.glass .meter{height:3px;background:var(--line);border-radius:3px;overflow:hidden}
-.glass .meter i{display:block;height:100%;width:62%;background:var(--sage);animation:meter 4s ease-in-out infinite alternate}
-@keyframes meter{to{width:94%}}
-@media(max-width:1000px){.hero .wrap{grid-template-columns:1fr}.visual{height:480px}.circle{width:360px;height:360px}.ring{width:430px;height:430px}}
-@media(max-width:600px){.visual{height:440px}.circle{width:300px;height:300px;right:0;top:10px}.ring{display:none}.screen{left:4px;right:4px;top:50px}.glass{display:none}.vtext{display:none}}
+.hero{padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero .hi{font:italic 400 20px/1.3 var(--serif);color:var(--muted);margin-bottom:18px}
+.hero h1{font:400 clamp(46px,5.6vw,76px)/1.04 var(--serif);letter-spacing:-.012em;margin-bottom:28px}
+.hero h1 .mark{position:relative;white-space:nowrap;color:var(--sage-d)}
+.hero h1 .mark svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.3em;overflow:visible}
+.hero h1 .mark path{fill:none;stroke:var(--sage);stroke-width:3;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640;animation:draw 1.1s .5s cubic-bezier(.6,.1,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero p.lede{font-size:18px;color:var(--ink2);max-width:520px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero .now{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);max-width:520px}
+.hero .now b{color:var(--ink);font-weight:500}
+.visual{position:relative;padding:28px 0 40px}
+.visual::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--sage-l);right:-4%;top:-6%;z-index:0}
+.screen{position:relative;z-index:1;background:var(--navy);border-radius:12px;transform:rotate(-1.5deg);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 48px -24px rgba(17,26,46,.5);overflow:hidden;color:#d7deeb}
+.screen .top{display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--navy-line);font:400 11.5px/1 var(--mono);color:#8592ad}
+#topo{display:block;width:100%;height:260px;cursor:pointer}
+.screen .log{font:400 11.5px/1.75 var(--mono);padding:8px 14px 12px;height:66px;overflow:hidden;color:#8592ad;border-top:1px solid var(--navy-line);white-space:pre}
+.ok{color:#9ccf95}.warn{color:#e9b07c}
+.note{position:absolute;z-index:2;right:6px;bottom:-6px;display:flex;align-items:flex-end;gap:6px;font:italic 400 16px/1.25 var(--serif);color:var(--ink2);max-width:210px;text-align:right}
+.note svg{flex:none;width:44px;height:36px;stroke:var(--ink2);fill:none;stroke-width:1.2;stroke-linecap:round;margin-bottom:14px}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr;gap:40px}.visual{max-width:560px}}
 
 /* 01 expertise */
-.exp .wrap{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:center}
-.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.xcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;transition:transform .25s,box-shadow .25s}
-.xcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(20,28,22,.35)}
-.xcard svg{width:26px;height:26px;stroke:var(--sage-d);fill:none;stroke-width:1.6;margin-bottom:16px}
-.xcard h3{font:700 16px/1.2 var(--head);margin-bottom:6px}
-.xcard p{font-size:14px;color:var(--muted);line-height:1.5}
-@media(max-width:1000px){.exp .wrap{grid-template-columns:1fr}.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.cards4{grid-template-columns:1fr}}
+.ex-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--line2)}
+.ex{padding:24px 24px 8px 0}
+.ex + .ex{padding-left:24px;border-left:1px solid var(--line)}
+.ex h3{font:500 21px/1.25 var(--serif);margin-bottom:8px}
+.ex p{font-size:15px;color:var(--ink2)}
+@media(max-width:900px){.ex-grid{grid-template-columns:1fr 1fr}.ex:nth-child(3){padding-left:0;border-left:0}.ex{border-bottom:1px solid var(--line);padding-bottom:22px}}
+@media(max-width:560px){.ex-grid{grid-template-columns:1fr}.ex,.ex + .ex{padding-left:0;border-left:0}}
 
 /* 02 projects */
-.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
-.sechead .eyebrow{margin-bottom:12px}
-.sechead p{max-width:340px;color:var(--muted);font-size:15px}
-.work{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
-.feature{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.feature .art{background:radial-gradient(ellipse at 30% 20%,#1b2a4d,var(--navy) 70%);padding:28px;display:grid;place-items:center;min-height:320px}
-.feature .art svg{width:100%;max-width:520px;transform:rotate(-3deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
-.feature .meta{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.meta h3{font:700 19px/1.2 var(--head)}
-.meta small{font:600 11px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.arrow{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:.25s;background:var(--card)}
-.feature:hover .arrow{background:var(--sage);border-color:var(--sage);color:#fff;transform:rotate(45deg)}
-.stack{display:grid;gap:16px}
-.mini{display:grid;grid-template-columns:150px 1fr;background:var(--band);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:130px;transition:transform .25s}
-.mini:hover{transform:translateY(-3px)}
-.mini .art{display:grid;place-items:center}
-.mini .art svg{width:100%;height:100%}
-.mini .meta{display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;gap:10px}
-.mini .meta p{font-size:13.5px;color:var(--ink2);line-height:1.5}
-.mini .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.mini h3{font:700 16px/1.2 var(--head)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:500 11px/1 var(--mono);padding:5px 8px;border-radius:6px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
-.status{font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--sage-l);color:var(--sage-d)}
-.status.p{background:#f1e2cf;color:#9a6431}
-.feature ul{list-style:none;padding:0 24px 22px;display:grid;gap:8px;font-size:14px;color:var(--ink2)}
+.head2{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:end;margin-bottom:40px}
+.head2 p{color:var(--muted);font-size:15.5px}
+@media(max-width:860px){.head2{grid-template-columns:1fr;gap:12px}}
+.work{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.feature{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.feature .art{background:var(--navy);padding:30px 26px}
+.feature .art svg{width:100%;display:block}
+.feature .body{padding:24px 26px 26px}
+.p-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:4px}
+.p-head h3{font:500 26px/1.2 var(--serif)}
+.date{font:400 12.5px/1 var(--mono);color:var(--muted)}
+.role{font-size:14.5px;color:var(--muted);margin-bottom:14px}
+.feature ul{list-style:none;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
 .feature li{padding-left:18px;position:relative}
-.feature li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--sage)}
+.feature li::before{content:"–";position:absolute;left:0;color:var(--sage-d)}
+.stack{display:flex;flex-direction:column;gap:20px}
+.mini{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px;flex:1}
+.mini h3{font:500 22px/1.2 var(--serif)}
+.mini p{font-size:15px;color:var(--ink2);margin:8px 0 12px}
+.tag{font:400 12px/1 var(--mono);color:var(--muted)}
+.tag + .tag::before{content:" · "}
+.state{font:italic 400 15px/1 var(--serif);color:var(--sage-d)}
+.state.p{color:#a06a35}
 @media(max-width:900px){.work{grid-template-columns:1fr}}
-@media(max-width:520px){.mini{grid-template-columns:1fr}.mini .art{height:120px}}
 
-/* 03 case study */
-.case .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
-.case h2{margin:14px 0 18px}
-.case p{color:var(--ink2);max-width:470px;margin-bottom:22px}
-.steps{display:grid;gap:12px;margin-bottom:26px}
-.step{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink2)}
-.step b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--card);border:1px solid var(--line2);display:grid;place-items:center;font:600 11px/1 var(--sans);color:var(--sage-d)}
-.link{font:700 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid var(--ink);padding-bottom:6px}
-.run{background:var(--navy);color:#dfe6f5;border-radius:18px;border:1px solid var(--navy-line);transform:rotate(3deg);box-shadow:0 40px 80px -30px rgba(14,24,48,.6),0 0 0 6px rgba(255,255,255,.4);overflow:hidden}
-.run .top{display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--navy-line);font:500 11.5px/1 var(--mono);color:#8b9ac0}
-.run h4{font:700 24px/1.2 var(--head);padding:22px 22px 4px;color:#fff}
-.run .sub{padding:0 22px;font-size:13px;color:#8b9ac0}
-.pipe{display:flex;align-items:center;gap:6px;padding:20px 22px}
-.pipe span{flex:1;text-align:center;font:500 10.5px/1 var(--mono);padding:9px 4px;border:1px solid var(--navy-line);border-radius:8px;color:#8b9ac0;transition:.3s}
-.pipe span.on{border-color:var(--sage);color:#fff;background:rgba(125,167,118,.18)}
-.pipe span.done{color:#9fd398;border-color:#2f4a3a}
-.pipe i{color:#3a4a70;font-style:normal}
-#runlog{font:500 12px/1.85 var(--mono);padding:4px 22px 20px;height:170px;overflow:hidden;color:#a9b5d3;white-space:pre}
-#runlog div{animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}}
-@media(max-width:900px){.case .wrap{grid-template-columns:1fr}.run{transform:rotate(1.5deg)}}
-@media(max-width:520px){#runlog{font-size:10px}.pipe span{font-size:9px}}
+/* 03 case */
+.case .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.case p.body{color:var(--ink2);margin:18px 0 24px;max-width:470px}
+.case ol{list-style:none;counter-reset:s;display:grid;gap:14px;max-width:470px}
+.case li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;font-size:15.5px;color:var(--ink2)}
+.case li::before{content:counter(s);font:italic 400 20px/1.2 var(--serif);color:var(--sage-d)}
+.run{background:var(--navy);color:#d7deeb;border-radius:12px;transform:rotate(1deg);box-shadow:0 24px 48px -24px rgba(17,26,46,.55);overflow:hidden}
+.run .top{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--navy-line);font:400 11.5px/1 var(--mono);color:#8592ad}
+.run h4{font:400 26px/1.2 var(--serif);padding:22px 20px 2px;color:#fff}
+.run .sub{padding:0 20px;font-size:13.5px;color:#8592ad}
+.pipe{display:flex;gap:6px;padding:20px}
+.pipe span{flex:1;text-align:center;font:400 11px/1 var(--mono);padding:9px 2px;border-radius:6px;border:1px solid var(--navy-line);color:#6f7c99;transition:color .4s,border-color .4s,background .4s}
+.pipe span.on{border-color:var(--sage);color:#fff;background:rgba(111,154,104,.16)}
+.pipe span.done{color:#9ccf95;border-color:#2f4638}
+#runlog{font:400 12px/1.85 var(--mono);padding:2px 20px 20px;height:176px;overflow:hidden;color:#a3afc8;white-space:pre}
+@media(max-width:900px){.case .wrap{grid-template-columns:1fr;gap:44px}.run{transform:none}}
+@media(max-width:520px){#runlog{font-size:10.5px}.pipe span{font-size:9.5px}}
 
 /* 04 experience */
-.job{display:grid;grid-template-columns:260px 1fr;gap:40px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px}
-.job h3{font:700 24px/1.2 var(--head)}
-.job .when{margin-top:8px;color:var(--muted);font-size:14px}
-.job .now{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--sage-d)}
-.job .now::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage);animation:ping 2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(125,167,118,.6)}80%,100%{box-shadow:0 0 0 9px rgba(125,167,118,0)}}
-.job ol{list-style:none}
-.job li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
-.job li:first-child{border-top:0;padding-top:0}
-.job li b{font:600 13px/1.5 var(--head);color:var(--ink)}
-@media(max-width:900px){.job{grid-template-columns:1fr;gap:20px;padding:24px}.job li{grid-template-columns:1fr;gap:2px}}
+.job{display:grid;grid-template-columns:300px 1fr;gap:48px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line2)}
+.job h3{font:500 28px/1.15 var(--serif)}
+.job .when{margin-top:10px;color:var(--muted);font-size:15px}
+.job dl{display:grid;grid-template-columns:140px 1fr;gap:0 24px}
+.job dt,.job dd{padding:14px 0;border-bottom:1px solid var(--line)}
+.job dt{font:italic 400 17px/1.4 var(--serif);color:var(--sage-d)}
+.job dd{font-size:15.5px;color:var(--ink2)}
+.job dt:first-of-type,.job dd:first-of-type{padding-top:0}
+@media(max-width:860px){.job{grid-template-columns:1fr;gap:24px}.job dl{grid-template-columns:1fr}.job dt{border:0;padding-bottom:0}}
 
 /* 05 toolkit */
-.tk .wrap{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:center}
-.tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 8px 14px;text-align:center;transition:.25s}
-.tool:hover{border-color:var(--sage);transform:translateY(-3px)}
-.tool b{display:block;font:700 22px/1 var(--head);color:var(--sage-d);margin-bottom:10px}
-.tool span{font:600 12px/1.2 var(--sans)}
-.tool em{display:block;font:400 11px/1.35 var(--sans);font-style:normal;color:var(--muted);margin-top:6px}
-@media(max-width:1000px){.tk .wrap{grid-template-columns:1fr}}
-@media(max-width:700px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:40px}
+.tk-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.tk-row b{font:500 16px/1.3 var(--sans)}
+.tk-row span{font-size:13.5px;color:var(--muted);text-align:right}
+@media(max-width:900px){.tk-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tk-grid{grid-template-columns:1fr}}
 
 /* 06 approach */
-.ap .wrap{display:grid;grid-template-columns:320px 1fr;gap:40px}
-.ap .lead p{color:var(--muted);margin-top:16px;font-size:15px}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.col{border-left:1.5px solid var(--sage-l);padding-left:22px}
-.col b{display:block;font:600 40px/1 var(--head);color:var(--sage);margin-bottom:14px}
-.col h3{font:700 16px/1.3 var(--head);margin-bottom:6px}
-.col p{font-size:14px;color:var(--muted)}
-@media(max-width:1000px){.ap .wrap{grid-template-columns:1fr}}
+.ap .wrap{display:grid;grid-template-columns:330px 1fr;gap:48px}
+.ap .lead p{color:var(--muted);margin-top:14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.col b{display:block;font:italic 400 44px/1 var(--serif);color:var(--sage);margin-bottom:14px}
+.col h3{font:500 20px/1.3 var(--serif);margin-bottom:6px}
+.col p{font-size:15px;color:var(--ink2)}
+@media(max-width:960px){.ap .wrap{grid-template-columns:1fr}}
 @media(max-width:700px){.cols{grid-template-columns:1fr}}
 
-/* 07 credentials */
-.creds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
-.cred{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.cred small{font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d)}
-.cred b{display:block;font:700 15px/1.3 var(--head);margin:10px 0 4px}
-.cred span{font-size:13px;color:var(--muted)}
-@media(max-width:1000px){.creds{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.creds{grid-template-columns:1fr}}
+/* 07 education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:32px}
+.edu-row{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line2)}
+.edu-row small{font:400 13px/1.6 var(--mono);color:var(--muted)}
+.edu-row b{display:block;font:500 18px/1.35 var(--serif)}
+.edu-row span{font-size:14.5px;color:var(--muted)}
+@media(max-width:800px){.edu{grid-template-columns:1fr}}
 
-/* 08 cta */
-.cta{background:var(--sage-l);position:relative;overflow:hidden;border-top:1px solid var(--line2)}
-.cta::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:1px solid rgba(85,127,80,.3);left:42%;top:-60px}
-.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;position:relative}
-.cta h2{font-size:clamp(34px,4.4vw,54px);max-width:620px;margin:14px 0 12px}
-.cta p{color:var(--ink2)}
-.cta p a{border-bottom:1px solid currentColor}
-.cta .right{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
-.socials{display:flex;gap:10px;flex-wrap:wrap}
-.socials a{height:40px;padding:0 16px;border-radius:999px;display:grid;place-items:center;font:600 12px/1 var(--sans);background:rgba(255,255,255,.55);border:1px solid rgba(85,127,80,.25);transition:.2s}
-.socials a:hover{background:#fff}
-.copied{font-size:13px;color:var(--sage-d);min-height:1.2em}
-button.pill{cursor:pointer;font-family:var(--sans)}
-@media(max-width:700px){.cta .right{align-items:flex-start}}
+/* 08 contact */
+.contact{background:var(--sage-l)}
+.contact h2{font-size:clamp(38px,5vw,64px);max-width:760px}
+.mail{display:inline-block;margin-top:30px;font:400 clamp(24px,3vw,36px)/1.2 var(--serif);border-bottom:1.5px solid var(--ink);padding-bottom:4px;transition:color .2s,border-color .2s;overflow-wrap:anywhere}
+.mail:hover{color:var(--sage-d);border-color:var(--sage-d)}
+.contact .row{display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin-top:28px;font-size:15.5px}
+.copy{background:none;border:0;font:inherit;color:var(--ink2);cursor:pointer;padding:6px 0}
+.copy:hover{color:var(--sage-d)}
+#copied{font:italic 400 16px/1 var(--serif);color:var(--sage-d)}
 
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:26px;font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-footer .mono-mark{color:var(--ink);font-size:30px;text-transform:none;letter-spacing:-.06em}
-footer nav{display:flex;gap:28px;font-size:11px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:28px;font-size:13.5px;color:var(--muted)}
+footer b{font:500 18px/1 var(--serif);color:var(--ink)}
 
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-.js .screen.rv.in{transform:rotate(-4deg)}
-.js .run.rv.in{transform:rotate(3deg)}
-@media(max-width:900px){.js .run.rv.in{transform:rotate(1.5deg)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+.js .rv{opacity:0;transition:opacity .7s ease}
+.js .rv.in{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .mark path{stroke-dashoffset:0}.js .rv{opacity:1}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -223,230 +190,196 @@ footer nav{display:flex;gap:28px;font-size:11px}
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top"><span class="mono-mark">AJ</span><span><b>ADITYA JADHAV</b><small>Java Backend Engineer</small></span></a>
-    <nav id="nav">
-      <a href="#top" class="on">Home</a><a href="#expertise">Expertise</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-    </nav>
-    <a class="pill dark" href="#contact">Let's talk ↗</a>
+    <a class="brand" href="#top"><b>Aditya Jadhav</b><small>Java backend engineer, Pune</small></a>
+    <nav id="nav"><a href="#expertise">Expertise</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+    <a class="btn solid" href="#contact">Get in touch</a>
   </div>
 </header>
 
 <main id="top">
-<!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div class="rv">
-      <div class="eyebrow">Java backend engineer / Pune, India</div>
-      <h1>Building reliable <em>backend systems.</em></h1>
-      <p class="lede">Backend engineer at Metafordata in Pune. Most of my work is Java and Spring Boot: <b>workflow orchestration</b>, service-to-service auth, Kafka notifications and the APIs in between.</p>
+    <div>
+      <p class="hi">Hi, I'm Aditya —</p>
+      <h1>I build reliable <span class="mark">backend systems.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 60 6, 120 4, 180 9 S 270 15, 297 6"/></svg></span></h1>
+      <p class="lede">Backend engineer at Metafordata in Pune. Most of my work is Java and Spring Boot: workflow orchestration, service-to-service auth, Kafka notifications and the APIs in between.</p>
       <div class="ctas">
-        <a class="pill sage" href="#work">Explore my work ↗</a>
-        <a class="pill ghost" href="#experience">About me →</a>
-        <a class="pill ghost" href="resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn line" href="resume.pdf" target="_blank" rel="noopener">Download résumé</a>
       </div>
-      <div class="tags"><span>✦ Spring Boot</span><span>Microservices</span><span>Kafka</span><span>AWS</span></div>
+      <p class="now"><b>Right now:</b> building the backend of a data quality platform for Lumiq Data AI, and studying for an MSc in Computer Science.</p>
     </div>
-    <div class="visual" aria-label="Animated diagram of requests flowing through microservices">
-      <div class="ring"></div><div class="circle"></div>
-      <div class="vtext">Systems that don't break at 2 a.m.</div>
-      <div class="screen rv">
-        <div class="top"><span><i></i>aj / live service map</span><span class="dots"><span></span><span></span><span></span></span></div>
-        <canvas id="topo" title="Click to send a burst of requests"></canvas>
+    <div class="visual">
+      <div class="screen" aria-label="Small live diagram of requests moving through microservices">
+        <div class="top"><span>service-map</span><span id="rps">live</span></div>
+        <canvas id="topo"></canvas>
         <div class="log" id="hlog"></div>
       </div>
-      <div class="glass rv"><small>Engineering mindset</small><b>Build. Secure.<br/>Scale. ↗</b><div class="meter"><i></i></div></div>
+      <p class="note"><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M40 32 C 30 30, 14 26, 8 8"/><path d="M3 13 L8 6 L13 12"/></svg>the kind of systems I work on. Click it.</p>
     </div>
   </div>
 </section>
 
-<!-- 01 EXPERTISE -->
-<section class="band exp" id="expertise">
+<section class="band" id="expertise">
   <div class="wrap">
-    <div class="rv"><div class="eyebrow">01 / What I do</div><h2 style="margin-top:14px">Expertise meets execution.</h2></div>
-    <div class="cards4">
-      <div class="xcard rv"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><h3>Microservices</h3><p>Spring Boot services with Eureka discovery and an API Gateway.</p></div>
-      <div class="xcard rv"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.5 8l4.3 7.8M17.5 8l-4.3 7.8"/></svg><h3>Workflow engines</h3><p>Triggers, scheduling, execution context and agent-based flows.</p></div>
-      <div class="xcard rv"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>API security</h3><p>JWT, OAuth 2.0, service tokens with scopes, RBAC and audit logs.</p></div>
-      <div class="xcard rv"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><h3>Data &amp; events</h3><p>Kafka, PostgreSQL, Redis and Snowflake ETL/ELT pipelines.</p></div>
+    <p class="kicker rv"><span>01</span>What I do</p>
+    <h2 class="rv">Mostly the parts nobody sees, <i>until they break.</i></h2>
+    <div class="ex-grid">
+      <div class="ex rv"><h3>Microservices</h3><p>Spring Boot services behind an API Gateway, with Eureka for discovery.</p></div>
+      <div class="ex rv"><h3>Workflow engines</h3><p>Triggers, scheduling, execution context and flows that hand work to remote agents.</p></div>
+      <div class="ex rv"><h3>API security</h3><p>JWT and OAuth 2.0, scoped service tokens, role-based access and audit logs.</p></div>
+      <div class="ex rv"><h3>Data &amp; events</h3><p>Kafka, PostgreSQL, Redis, and Snowflake for ETL/ELT and data quality.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 02 WORK -->
 <section id="work">
   <div class="wrap">
-    <div class="sechead rv">
-      <div><div class="eyebrow">02 / Selected work</div><h2>Selected backend projects</h2></div>
-      <p>Four products he has built backends for, from workflow automation to healthcare notifications.</p>
+    <div class="head2">
+      <div><p class="kicker rv"><span>02</span>Selected work</p><h2 class="rv">Four products, four backends.</h2></div>
+      <p class="rv">From workflow automation to healthcare notifications. Each one taught me something different about running services in production.</p>
     </div>
     <div class="work">
       <article class="feature rv">
         <div class="art">
-          <svg viewBox="0 0 440 270" font-family="JetBrains Mono, monospace" font-size="10">
-            <rect x="2" y="2" width="436" height="266" rx="14" fill="#121e3a" stroke="#2b3c63"/>
-            <rect x="2" y="2" width="436" height="30" rx="14" fill="#16233f"/>
-            <circle cx="20" cy="17" r="3.5" fill="#7da776"/><text x="32" y="21" fill="#8b9ac0">meta-flow.ai / orchestrator</text>
-            <g fill="#0e1830" stroke="#2b3c63">
-              <rect x="20" y="104" width="86" height="34" rx="7"/><rect x="150" y="60" width="104" height="34" rx="7" stroke="#7da776"/><rect x="150" y="146" width="104" height="34" rx="7" stroke="#7da776"/>
-              <rect x="300" y="48" width="118" height="30" rx="7"/><rect x="300" y="92" width="118" height="30" rx="7"/><rect x="300" y="136" width="118" height="30" rx="7"/>
-              <rect x="60" y="214" width="112" height="32" rx="7" stroke="#f0b37a"/><rect x="236" y="214" width="138" height="32" rx="7" stroke="#f0b37a"/>
+          <svg viewBox="0 0 440 250" font-family="IBM Plex Mono, monospace" font-size="10.5">
+            <g fill="none" stroke="#3b4c70" stroke-width="1">
+              <rect x="8" y="94" width="88" height="34" rx="5"/><rect x="290" y="30" width="140" height="30" rx="5"/><rect x="290" y="78" width="140" height="30" rx="5"/><rect x="290" y="126" width="140" height="30" rx="5"/>
             </g>
-            <g fill="#dfe6f5" text-anchor="middle">
-              <text x="63" y="125">Scheduler</text><text x="202" y="81">Trigger svc</text><text x="202" y="167">Orchestrator</text>
-              <text x="359" y="67" fill="#8b9ac0">Auth · JWT</text><text x="359" y="111" fill="#8b9ac0">OAuth connectors</text><text x="359" y="155" fill="#8b9ac0">PostgreSQL</text>
-              <text x="116" y="234">Local agent</text><text x="305" y="234">Web Recorder ext</text>
+            <g fill="none" stroke="#6f9a68" stroke-width="1.2"><rect x="140" y="44" width="110" height="34" rx="5"/><rect x="140" y="134" width="110" height="34" rx="5"/></g>
+            <g fill="none" stroke="#c9905a" stroke-width="1.2"><rect x="40" y="206" width="120" height="32" rx="5"/><rect x="230" y="206" width="150" height="32" rx="5"/></g>
+            <g fill="#d7deeb" text-anchor="middle">
+              <text x="52" y="115" fill="#8592ad">scheduler</text><text x="195" y="65">trigger-svc</text><text x="195" y="155">orchestrator</text>
+              <text x="360" y="49" fill="#8592ad">auth · jwt</text><text x="360" y="97" fill="#8592ad">oauth connectors</text><text x="360" y="145" fill="#8592ad">postgresql</text>
+              <text x="100" y="226">local agent</text><text x="305" y="226">web-recorder ext</text>
             </g>
-            <g stroke="#7da776" stroke-width="1.3" fill="none">
-              <path d="M106 115L150 82"/><path d="M202 94V146"/><path d="M254 72H300"/><path d="M254 158L300 110"/><path d="M254 166L300 152"/>
-              <path d="M116 214C116 196 160 186 180 180" stroke="#f0b37a" stroke-dasharray="4 4"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="1s" repeatCount="indefinite"/></path>
-              <path d="M305 214C305 196 250 188 236 180" stroke="#f0b37a" stroke-dasharray="4 4"><animate attributeName="stroke-dashoffset" from="16" to="0" dur="1s" repeatCount="indefinite"/></path>
+            <g stroke="#6f9a68" stroke-width="1" fill="none">
+              <path d="M96 106 L140 66"/><path d="M195 78 V134"/><path d="M250 56 H290"/><path d="M250 146 L290 98"/><path d="M250 154 L290 142"/>
+              <path d="M100 206 C 100 186, 150 176, 170 168" stroke="#c9905a" stroke-dasharray="3 4"/><path d="M305 206 C 305 186, 240 178, 222 168" stroke="#c9905a" stroke-dasharray="3 4"/>
             </g>
-            <text x="150" y="203" fill="#f0b37a" font-size="9">REST + service token</text>
+            <text x="128" y="194" fill="#c9905a" font-size="9.5">REST + service token</text>
           </svg>
         </div>
-        <div class="meta">
-          <div><h3>meta-flow.ai</h3><small>Workflow orchestration · 12/2024 – 07/2026</small></div>
-          <span class="arrow">↗</span>
+        <div class="body">
+          <div class="p-head"><h3>meta-flow.ai</h3><span class="date">12/2024 – 07/2026</span></div>
+          <p class="role">Workflow orchestration. Java, Spring Boot, AWS.</p>
+          <ul>
+            <li>Built and maintained the Orchestrator and Trigger microservices: execution, scheduling and activity coordination.</li>
+            <li>Designed how locally deployed agents register with and talk to cloud services over secure REST.</li>
+            <li>Service-to-service auth with JWT service tokens: generation, validation and scopes.</li>
+            <li>OAuth connectors, a Web Recorder service and Chrome extensions that generate XPath selectors.</li>
+          </ul>
         </div>
-        <ul>
-          <li>Built and maintained the Orchestrator and Trigger microservices: execution, scheduling and activity coordination.</li>
-          <li>Designed agent registration and communication between on-prem agents and cloud services over secure REST.</li>
-          <li>Service-to-service auth with JWT service tokens: generation, validation and scopes.</li>
-          <li>OAuth connectors, a Web Recorder service and Chrome extensions that generate XPath selectors.</li>
-        </ul>
       </article>
       <div class="stack">
         <article class="mini rv">
-          <div class="art" style="background:linear-gradient(160deg,#eef2ea,#dfe8da)"><svg viewBox="0 0 150 130"><rect x="22" y="24" width="106" height="82" rx="10" fill="#fbfbf8" stroke="#cfd5c7"/><text x="34" y="44" font-family="Inter" font-size="8" fill="#6c756d">Quality score</text><text x="34" y="62" font-family="Inter Tight" font-weight="700" font-size="16" fill="#141c16">96.4</text><g fill="#7da776"><rect x="34" y="84" width="8" height="12" rx="2"/><rect x="47" y="78" width="8" height="18" rx="2"/><rect x="60" y="81" width="8" height="15" rx="2"/><rect x="73" y="72" width="8" height="24" rx="2"/><rect x="86" y="75" width="8" height="21" rx="2"/><rect x="99" y="68" width="8" height="28" rx="2" fill="#557f50"/></g></svg></div>
-          <div class="meta">
-            <div class="row"><h3>Lumiq Data AI</h3><span class="status">Running</span></div>
-            <p>Data quality platform: lineage, PII review, rules, anomalies and alerts, with RBAC and multi-tenancy.</p>
-            <div class="chips"><span class="chip">FastAPI</span><span class="chip">Celery</span><span class="chip">Temporal</span><span class="chip">Snowflake</span></div>
-          </div>
+          <div class="p-head"><h3>Lumiq Data AI</h3><span class="state">in progress</span></div>
+          <p>Backend for a data quality platform: connections, dataset catalogue, PII review, lineage, rules, anomalies and alerts. RBAC, multi-tenancy, and AI-assisted rule suggestions.</p>
+          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Celery</span><span class="tag">Temporal</span><span class="tag">Snowflake</span>
         </article>
         <article class="mini rv">
-          <div class="art" style="background:linear-gradient(160deg,#e9edf5,#dfe4ef)"><svg viewBox="0 0 150 130"><rect x="52" y="14" width="48" height="96" rx="10" fill="#0e1830"/><rect x="57" y="24" width="38" height="76" rx="5" fill="#16233f"/><g><animateTransform attributeName="transform" type="translate" values="0 10;0 0;0 0" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1" dur="3s" repeatCount="indefinite"/><rect x="28" y="44" width="78" height="24" rx="7" fill="#fbfbf8" stroke="#cfd5c7"/><circle cx="38" cy="56" r="4" fill="#7da776"/><rect x="46" y="52" width="40" height="3" rx="1.5" fill="#cfd5c7"/><rect x="46" y="58" width="26" height="3" rx="1.5" fill="#dfe2d8"/></g></svg></div>
-          <div class="meta">
-            <div class="row"><h3>Cetasika</h3><span class="status">Shipped</span></div>
-            <p>Kafka notification service with FCM token storage, rotation and push delivery to a React Native app.</p>
-            <div class="chips"><span class="chip">Spring Boot</span><span class="chip">Kafka</span><span class="chip">FCM</span></div>
-          </div>
+          <div class="p-head"><h3>Cetasika</h3><span class="state">shipped</span></div>
+          <p>A Kafka-based notification service with FCM token storage, rotation and push delivery to a React Native app. Also tuned the Doctor Service APIs.</p>
+          <span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">Firebase FCM</span>
         </article>
         <article class="mini rv">
-          <div class="art" style="background:linear-gradient(160deg,#f3ede3,#ebe3d5)"><svg viewBox="0 0 150 130" fill="none" stroke="#9a6431" stroke-width="1.4"><path d="M49 61l27-18M49 69l27 18M94 41l18 18M94 89l18-18" stroke-dasharray="3 3"/><circle cx="40" cy="65" r="9" fill="#fbfbf8"/><circle cx="85" cy="38" r="9" fill="#fbfbf8"/><circle cx="85" cy="92" r="9" fill="#fbfbf8"/><circle cx="120" cy="65" r="9" fill="#fbfbf8"/></svg></div>
-          <div class="meta">
-            <div class="row"><h3>Orgifee</h3><span class="status p">Paused</span></div>
-            <p>JWT-secured microservices for farmer onboarding, distributors and supply-chain workflows. Not live yet.</p>
-            <div class="chips"><span class="chip">Eureka</span><span class="chip">API Gateway</span><span class="chip">PostgreSQL</span></div>
-          </div>
+          <div class="p-head"><h3>Orgifee</h3><span class="state p">paused</span></div>
+          <p>JWT-secured microservices for farmer onboarding, distributors and supply-chain workflows, behind an API Gateway. Not live yet.</p>
+          <span class="tag">Eureka</span><span class="tag">API Gateway</span><span class="tag">PostgreSQL</span>
         </article>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 03 CASE STUDY -->
 <section class="band case">
   <div class="wrap">
-    <div class="rv">
-      <div class="eyebrow">03 / Case study</div>
-      <h2>Workflows that run themselves, safely.</h2>
-      <p>On meta-flow.ai, a workflow starts from a trigger, gets a scoped service token, resolves its inputs, and hands work to an agent running on the customer's own machine. Every hop is authenticated and logged.</p>
-      <div class="steps">
-        <div class="step"><b>1</b>Trigger service fires on a schedule or event.</div>
-        <div class="step"><b>2</b>Orchestrator builds the execution context and resolves inputs and outputs.</div>
-        <div class="step"><b>3</b>Local agents execute over secure REST, using JWT service tokens with scopes.</div>
-      </div>
-      <a class="link" href="#work">See the project ↗</a>
+    <div>
+      <p class="kicker rv"><span>03</span>A closer look</p>
+      <h2 class="rv">How a meta-flow workflow actually runs.</h2>
+      <p class="body rv">A run starts from a trigger, picks up a scoped service token, resolves its inputs, and hands work to an agent on the customer's own machine. Every hop is authenticated and logged.</p>
+      <ol class="rv">
+        <li>The trigger service fires on a schedule or an event.</li>
+        <li>The orchestrator builds the execution context and resolves inputs and outputs.</li>
+        <li>A local agent does the work over secure REST, using a JWT service token with scopes.</li>
+      </ol>
     </div>
-    <div class="run rv" aria-label="Animated workflow execution log">
-      <div class="top"><span>aj / workflow-engine</span><span id="rid">exec #4f2a</span></div>
-      <h4>Execution overview ↗</h4>
-      <div class="sub">One workflow run, step by step (illustrative)</div>
-      <div class="pipe" id="pipe"><span>trigger</span><i>›</i><span>auth</span><i>›</i><span>orchestrate</span><i>›</i><span>agent</span><i>›</i><span>done</span></div>
+    <div class="run rv" aria-label="Animated example of a workflow run">
+      <div class="top"><span>workflow-engine</span><span id="rid">run 4f2a</span></div>
+      <h4>One run, step by step</h4>
+      <p class="sub">An illustrative trace, not real data.</p>
+      <div class="pipe" id="pipe"><span>trigger</span><span>auth</span><span>orchestrate</span><span>agent</span><span>done</span></div>
       <div id="runlog"></div>
     </div>
   </div>
 </section>
 
-<!-- 04 EXPERIENCE -->
 <section id="experience">
   <div class="wrap">
-    <div class="sechead rv"><div><div class="eyebrow">04 / Experience</div><h2>Where I work</h2></div><p>2+ years building backends for enterprise automation, data engineering and AI products.</p></div>
+    <p class="kicker rv"><span>04</span>Experience</p>
+    <h2 class="rv">Two years and counting at <i>Metafordata.</i></h2>
     <div class="job rv">
-      <div><h3>Metafordata Technologies</h3><div class="when">Backend Engineer · Pune<br/>12/2024 – present</div><div class="now">Currently here</div></div>
-      <ol>
-        <li><b>Services</b>Design and build backend services, REST APIs and microservices in Java and Spring Boot.</li>
-        <li><b>Orchestration</b>Triggers, activity execution, dynamic inputs/outputs, agent communication and scheduling.</li>
-        <li><b>Data</b>Data engineering and data-quality features on PostgreSQL, Snowflake, Redis, Kafka and AWS.</li>
-        <li><b>Security</b>JWT auth, service-token validation, role-based access control and audit logging.</li>
-        <li><b>Ownership</b>Features end to end: backend, frontend integration, Docker deploys and troubleshooting with QA, DevOps and product.</li>
-      </ol>
+      <div><h3>Metafordata Technologies</h3><p class="when">Backend Engineer, Pune<br/>December 2024 – present</p></div>
+      <dl>
+        <dt>Services</dt><dd>Design and build backend services, REST APIs and microservices in Java and Spring Boot.</dd>
+        <dt>Orchestration</dt><dd>Triggers, activity execution, dynamic inputs and outputs, agent communication and scheduling.</dd>
+        <dt>Data</dt><dd>Data engineering and data-quality features on PostgreSQL, Snowflake, Redis, Kafka and AWS.</dd>
+        <dt>Security</dt><dd>JWT auth, service-token validation, role-based access control and audit logging.</dd>
+        <dt>Ownership</dt><dd>Features end to end: backend, frontend integration, Docker deploys and troubleshooting, with QA, DevOps and product.</dd>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- 05 TOOLKIT -->
-<section class="band tk">
+<section class="band">
   <div class="wrap">
-    <div class="rv"><div class="eyebrow">05 / Capabilities</div><h2 style="margin-top:14px">Backend toolkit.</h2></div>
-    <div class="tools" id="tools"></div>
+    <p class="kicker rv"><span>05</span>Toolkit</p>
+    <h2 class="rv">What I reach for, and where I've used it.</h2>
+    <div class="tk-grid" id="tools"></div>
   </div>
 </section>
 
-<!-- 06 APPROACH -->
 <section class="ap">
   <div class="wrap">
-    <div class="lead rv"><div class="eyebrow">06 / My approach</div><h2 style="margin-top:14px">Reliability built into the process.</h2><p>Clear contracts, security from the first commit, and owning what ships.</p></div>
+    <div class="lead"><p class="kicker rv"><span>06</span>How I work</p><h2 class="rv">A few habits I try to keep.</h2></div>
     <div class="cols">
-      <div class="col rv"><b>01</b><h3>Design the contract</h3><p>APIs and events are defined first, so services can change without breaking each other.</p></div>
-      <div class="col rv"><b>02</b><h3>Secure by default</h3><p>Tokens, scopes, RBAC and audit logs from the start, not bolted on later.</p></div>
-      <div class="col rv"><b>03</b><h3>Own it end to end</h3><p>From Spring Boot code to Docker deploys and debugging in production.</p></div>
+      <div class="col rv"><b>i.</b><h3>Agree on the contract first</h3><p>APIs and events get defined before the code, so services can change without breaking each other.</p></div>
+      <div class="col rv"><b>ii.</b><h3>Secure from day one</h3><p>Tokens, scopes, roles and audit logs go in at the start, not bolted on before launch.</p></div>
+      <div class="col rv"><b>iii.</b><h3>Own what ships</h3><p>From Spring Boot code to Docker deploys to debugging it in production.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 07 CREDENTIALS -->
-<section class="band" style="padding:64px 0">
+<section class="band" style="padding:80px 0">
   <div class="wrap">
-    <div class="eyebrow rv">07 / Education &amp; certifications</div>
-    <div class="creds">
-      <div class="cred rv"><small>Certification</small><b>SnowPro Core</b><span>Snowflake</span></div>
-      <div class="cred rv"><small>Certification</small><b>Java Full Stack Developer</b><span>Codenera Pvt Ltd · 2024</span></div>
-      <div class="cred rv"><small>2026 – 2028</small><b>MSc Computer Science</b><span>SGM College, Karad · in progress</span></div>
-      <div class="cred rv"><small>2021 – 2024</small><b>BSc Computer Science</b><span>SGM College, Karad · 77.7%</span></div>
-      <div class="cred rv"><small>2020 – 2021</small><b>Higher Secondary (12th)</b><span>YC College, Karad · 82.17%</span></div>
+    <p class="kicker rv"><span>07</span>Education &amp; certifications</p>
+    <div class="edu">
+      <div class="edu-row rv"><small>2026 – 28</small><div><b>MSc Computer Science</b><span>SGM College, Karad · in progress</span></div></div>
+      <div class="edu-row rv"><small>cert.</small><div><b>SnowPro Core Certification</b><span>Snowflake</span></div></div>
+      <div class="edu-row rv"><small>2021 – 24</small><div><b>BSc Computer Science</b><span>SGM College, Karad · 77.7%</span></div></div>
+      <div class="edu-row rv"><small>2024</small><div><b>Java Full Stack Developer</b><span>Codenera Pvt Ltd</span></div></div>
+      <div class="edu-row rv"><small>2020 – 21</small><div><b>Higher Secondary (12th)</b><span>YC College, Karad · 82.17%</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- 08 CTA -->
-<section class="cta" id="contact">
+<section class="contact" id="contact">
   <div class="wrap">
-    <div class="rv">
-      <div class="eyebrow">08 / Open to opportunities</div>
-      <h2>Have a backend problem worth solving?</h2>
-      <p>Email <a href="mailto:adi7476007@gmail.com">adi7476007@gmail.com</a>. Usually replies the same day.</p>
-    </div>
-    <div class="right rv">
-      <button class="pill sage" id="copy">Copy email address ↗</button>
-      <div class="copied" id="copied" aria-live="polite"></div>
-      <div class="socials">
-        <a href="https://linkedin.com/in/adiitya007" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/adiitya7476" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:adi7476007@gmail.com">Email</a>
-      </div>
+    <p class="kicker rv"><span>08</span>Say hello</p>
+    <h2 class="rv">Have a backend problem worth solving? <i>I'd like to hear about it.</i></h2>
+    <a class="mail rv" href="mailto:adi7476007@gmail.com">adi7476007@gmail.com</a>
+    <div class="row rv">
+      <button class="copy u" id="copy" type="button">Copy email</button>
+      <a class="u" href="https://linkedin.com/in/adiitya007" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="u" href="https://github.com/adiitya7476" target="_blank" rel="noopener">GitHub</a>
+      <span id="copied" aria-live="polite"></span>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span class="mono-mark">AJ</span>
-    <nav><a href="#top">Home</a><a href="#work">Work</a><a href="#experience">About</a><a href="#contact">Contact</a></nav>
-    <span>© <span id="yr"></span> Aditya Jadhav · Pune, India</span>
-  </div>
+  <div class="wrap"><b>Aditya Jadhav</b><span>Designed and built in Pune · © <span id="yr"></span></span></div>
 </footer>
 
 <script>
@@ -455,39 +388,36 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#yr').textContent = new Date().getFullYear();
 
-/* toolkit (rendered before the reveal observer picks up .rv) */
 const tools = [
-  ['Jv','Java','meta-flow.ai, Cetasika, Orgifee'],['Sb','Spring Boot','meta-flow.ai, Cetasika, Orgifee'],['Kf','Kafka','Cetasika, Metafordata'],
-  ['Pg','PostgreSQL','meta-flow.ai, Orgifee'],['Rd','Redis','Lumiq, Metafordata'],['Sf','Snowflake','Lumiq Data AI'],
-  ['Jw','JWT · OAuth','meta-flow.ai, Orgifee'],['Ek','Eureka · Gateway','Orgifee'],['Aw','AWS','meta-flow.ai'],
-  ['Dk','Docker','Metafordata'],['Py','Python · FastAPI','Lumiq Data AI'],['Ju','JUnit · Mockito','Unit testing'],
+  ['Java','meta-flow, Cetasika, Orgifee'],['Spring Boot','meta-flow, Cetasika, Orgifee'],['Spring Security','meta-flow, Orgifee'],
+  ['Kafka','Cetasika, Metafordata'],['PostgreSQL','meta-flow, Orgifee'],['Redis','Lumiq, Metafordata'],
+  ['Snowflake','Lumiq, Metafordata'],['JWT · OAuth 2.0','meta-flow, Orgifee'],['Eureka · Gateway','Orgifee'],
+  ['AWS','meta-flow'],['Docker','Metafordata'],['Python · FastAPI','Lumiq'],
+  ['Hibernate · JPA','Spring services'],['JUnit 5 · Mockito','unit tests'],['Git · Maven','everywhere'],
 ];
-$('#tools').innerHTML = tools.map(([a,n,u]) => `<div class="tool rv"><b>${a}</b><span>${n}</span><em>${u}</em></div>`).join('');
+$('#tools').innerHTML = tools.map(([n,u]) => `<div class="tk-row"><b>${n}</b><span>${u}</span></div>`).join('');
 
-/* reveal on scroll */
-const revealObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); revealObs.unobserve(e.target); } }), {threshold:.1});
-$$('.rv').forEach((el,i) => { el.style.transitionDelay = (i%4)*70 + 'ms'; revealObs.observe(el); });
+const revealObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); revealObs.unobserve(e.target); } }), {threshold:.15});
+$$('.rv').forEach(el => revealObs.observe(el));
 
-/* nav highlight */
 const links = $$('#nav a');
-const navObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#'+e.target.id)); } }), {rootMargin:'-45% 0px -50% 0px'});
+const navObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#'+e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
 ['expertise','work','experience','contact'].forEach(id => navObs.observe(document.getElementById(id)));
 
-/* copy email */
 $('#copy').addEventListener('click', async () => {
   const email = 'adi7476007@gmail.com';
-  try { await navigator.clipboard.writeText(email); $('#copied').textContent = 'Copied ' + email; }
+  try { await navigator.clipboard.writeText(email); $('#copied').textContent = 'copied.'; }
   catch { $('#copied').textContent = email; }
+  setTimeout(() => $('#copied').textContent = '', 2500);
 });
 
-/* hero live service map */
+/* hero service map: quiet, slow, no glow */
 const cv = $('#topo'), ctx = cv.getContext('2d'), hlog = $('#hlog');
 const N = {
-  client:{x:.08,y:.5,l:'Client',c:'#dfe6f5'}, gw:{x:.26,y:.5,l:'Gateway',c:'#9ec3ff'},
-  auth:{x:.46,y:.18,l:'Auth',c:'#c3b2ff'}, orch:{x:.5,y:.55,l:'Orchestrator',c:'#9fd398'},
-  trig:{x:.3,y:.85,l:'Trigger',c:'#9fd398'}, kafka:{x:.72,y:.5,l:'Kafka',c:'#f0b37a'},
-  redis:{x:.72,y:.16,l:'Redis',c:'#ff9a9a'}, agent:{x:.6,y:.86,l:'Agent',c:'#f0b37a'},
-  pg:{x:.91,y:.28,l:'Postgres',c:'#9ec3ff'}, fcm:{x:.91,y:.62,l:'Push',c:'#dfe6f5'}, snow:{x:.86,y:.88,l:'Snowflake',c:'#9ec3ff'},
+  client:{x:.08,y:.5,l:'client'}, gw:{x:.27,y:.5,l:'gateway'}, auth:{x:.46,y:.2,l:'auth'},
+  orch:{x:.5,y:.55,l:'orchestrator'}, trig:{x:.3,y:.84,l:'trigger'}, kafka:{x:.72,y:.5,l:'kafka'},
+  redis:{x:.72,y:.18,l:'redis'}, agent:{x:.6,y:.86,l:'agent'}, pg:{x:.91,y:.3,l:'postgres'},
+  fcm:{x:.91,y:.64,l:'push'}, snow:{x:.86,y:.88,l:'snowflake'},
 };
 const E = [['client','gw'],['gw','auth'],['gw','orch'],['gw','trig'],['trig','orch'],['orch','redis'],['orch','kafka'],['orch','agent'],['kafka','pg'],['kafka','fcm'],['kafka','snow'],['auth','redis']];
 const R = [
@@ -499,65 +429,75 @@ const R = [
   {p:['client','gw','orch','kafka','snow'],m:'POST',u:'/dq/rules/execute'},
   {p:['client','gw','auth'],m:'GET',u:'/admin/users',s:403},
 ];
-let W = 0, H = 0, packets = [], pulse = {}, last = 0;
-function size(){ const d = Math.min(devicePixelRatio||1,2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0); }
-size(); addEventListener('resize', size);
+let W = 0, H = 0, packets = [], lit = {}, last = -9999;
+function size(){ const d = Math.min(devicePixelRatio||1,2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0); draw(performance.now()); }
 const P = k => ({x:N[k].x*W, y:N[k].y*H});
-const spawn = () => packets.push({r:R[Math.random()*R.length|0], seg:0, t:0, sp:.02+Math.random()*.02, t0:performance.now()});
+const ease = t => t<.5 ? 2*t*t : 1-(-2*t+2)**2/2;
+const spawn = () => packets.push({r:R[Math.random()*R.length|0], seg:0, t:0, t0:performance.now()});
 function logLine(r, ms){
   const st = r.s || (r.m === 'POST' ? 201 : 200);
   const d = document.createElement('div');
-  d.innerHTML = `<span class="${st<400?'ok':'warn'}">${st}</span>  ${r.m.padEnd(4)} ${r.u}  ${ms}ms`;
+  d.innerHTML = `<span class="${st<400?'ok':'warn'}">${st}</span>  ${r.m.padEnd(4)} ${r.u.padEnd(18)} ${ms}ms`;
   hlog.appendChild(d); while (hlog.children.length > 3) hlog.firstChild.remove();
 }
-cv.addEventListener('click', () => { for (let i=0;i<10;i++) setTimeout(spawn, i*50); });
-function frame(ts){
+cv.addEventListener('click', () => { for (let i=0;i<5;i++) setTimeout(spawn, i*140); });
+function draw(ts){
   ctx.clearRect(0,0,W,H);
-  ctx.setLineDash([3,5]); ctx.lineDashOffset = -ts/60; ctx.strokeStyle = 'rgba(139,154,192,.35)'; ctx.lineWidth = 1;
+  ctx.strokeStyle = '#2c3a58'; ctx.lineWidth = 1;
   for (const [a,b] of E){ const A = P(a), B = P(b); ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke(); }
-  ctx.setLineDash([]);
-  packets = packets.filter(k => {
-    const p = k.r.p; k.t += k.sp;
-    if (k.t >= 1){ k.seg++; k.t = 0; pulse[p[k.seg]] = 1; if (k.seg >= p.length-1){ logLine(k.r, Math.round((performance.now()-k.t0)/14)+3); return false; } }
-    const A = P(p[k.seg]), B = P(p[k.seg+1]), x = A.x+(B.x-A.x)*k.t, y = A.y+(B.y-A.y)*k.t, c = k.r.s ? '#ff9a9a' : N[p[k.seg+1]].c;
-    ctx.fillStyle = c; ctx.globalAlpha = .25; ctx.beginPath(); ctx.arc(x,y,8,0,7); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.beginPath(); ctx.arc(x,y,2.6,0,7); ctx.fill(); return true;
-  });
-  ctx.font = `500 ${W<420?9:10}px JetBrains Mono, monospace`; ctx.textAlign = 'center';
+  ctx.font = `400 ${W<420?9.5:10.5}px "IBM Plex Mono", monospace`; ctx.textAlign = 'center';
   for (const k in N){
-    const {x,y} = P(k), n = N[k], pu = pulse[k]||0;
-    if (pu){ ctx.strokeStyle = n.c; ctx.globalAlpha = pu*.7; ctx.beginPath(); ctx.arc(x,y,8+(1-pu)*14,0,7); ctx.stroke(); ctx.globalAlpha = 1; pulse[k] = Math.max(0,pu-.04); }
-    ctx.fillStyle = '#0e1830'; ctx.strokeStyle = n.c; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(x,y,6+pu*3,0,7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#8b9ac0'; ctx.fillText(n.l, x, y + (n.y > .7 ? -13 : 19));
+    const {x,y} = P(k), on = (lit[k]||0) > ts;
+    ctx.fillStyle = '#111a2e'; ctx.strokeStyle = on ? '#9ccf95' : '#56658a'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(x,y,5,0,7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = on ? '#d7deeb' : '#7d8aa6'; ctx.fillText(N[k].l, x, y + (N[k].y > .7 ? -11 : 18));
   }
-  if (ts - last > 420 && !document.hidden){ spawn(); last = ts; }
-  if (!reduce) requestAnimationFrame(frame);
+  for (const k of packets){
+    const p = k.r.p, A = P(p[k.seg]), B = P(p[k.seg+1]), e = ease(k.t);
+    ctx.fillStyle = k.r.s ? '#e9b07c' : '#9ccf95';
+    ctx.beginPath(); ctx.arc(A.x+(B.x-A.x)*e, A.y+(B.y-A.y)*e, 2.6, 0, 7); ctx.fill();
+  }
 }
-requestAnimationFrame(frame);
+function tick(ts){
+  packets = packets.filter(k => {
+    k.t += .028;
+    if (k.t >= 1){ k.seg++; k.t = 0; lit[k.r.p[k.seg]] = ts + 260;
+      if (k.seg >= k.r.p.length-1){ logLine(k.r, Math.round((performance.now()-k.t0)/16)+4); return false; } }
+    return true;
+  });
+  if (ts - last > 1100 && !document.hidden){ spawn(); last = ts; }
+  draw(ts);
+  requestAnimationFrame(tick);
+}
+addEventListener('resize', size); size();
+if (reduce){ logLine(R[0], 38); logLine(R[2], 52); logLine(R[3], 9); }
+else requestAnimationFrame(tick);
+if (document.fonts) document.fonts.ready.then(size);
 
-/* case study execution log */
+/* case study run */
 const pipe = $$('#pipe span'), runlog = $('#runlog'), rid = $('#rid');
 const script = [
-  [0,'› trigger.fired     cron(0 9 * * MON)'],
-  [1,'› token.issued      scope=agent:exec ttl=300s'],
-  [1,'› token.verified    svc=orchestrator <span class="ok">ok</span>'],
-  [2,'› context.build     inputs=4 resolved <span class="ok">✓</span>'],
-  [2,'› activity[1]       http.call <span class="ok">200</span> 84ms'],
-  [3,'› agent-07.exec     web.recorder xpath'],
-  [3,'› kafka.publish     workflow.completed'],
-  [4,'<span class="ok">✓ completed in 1.8s · audit logged</span>'],
+  [0,'trigger.fired     cron(0 9 * * MON)'],
+  [1,'token.issued      scope=agent:exec ttl=300s'],
+  [1,'token.verified    svc=orchestrator <span class="ok">ok</span>'],
+  [2,'context.build     4 inputs resolved'],
+  [2,'activity[1]       http.call <span class="ok">200</span> 84ms'],
+  [3,'agent-07.exec     web-recorder, xpath captured'],
+  [3,'kafka.publish     workflow.completed'],
+  [4,'<span class="ok">completed in 1.8s, audit logged</span>'],
 ];
 let si = 0;
 function runStep(){
-  if (si === 0){ runlog.innerHTML = ''; rid.textContent = 'exec #' + Math.random().toString(16).slice(2,6); }
+  if (si === 0){ runlog.innerHTML = ''; rid.textContent = 'run ' + Math.random().toString(16).slice(2,6); }
   const [stage, text] = script[si];
   pipe.forEach((s,i) => s.className = i < stage ? 'done' : i === stage ? 'on' : '');
   const d = document.createElement('div'); d.innerHTML = text; runlog.appendChild(d);
-  while (runlog.children.length > 6) runlog.firstChild.remove();
+  while (runlog.children.length > 7) runlog.firstChild.remove();
   si = (si + 1) % script.length;
-  setTimeout(runStep, si === 0 ? 2600 : 900);
+  setTimeout(runStep, si === 0 ? 4000 : 1300);
 }
-runStep();
+if (reduce){ script.forEach(([,t]) => { const d = document.createElement('div'); d.innerHTML = t; runlog.appendChild(d); }); while (runlog.children.length > 7) runlog.firstChild.remove(); pipe.forEach(s => s.className = 'done'); }
+else runStep();
 }
 </script>
 </body>
